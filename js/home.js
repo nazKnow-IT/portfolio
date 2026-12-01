@@ -83,13 +83,10 @@
   // The CV is one compact section of tiles; the giant-title layout is kept for projects only.
   var intro = (PROFILE.intro || []);
   var industry = SK.filter(function (s) { return s.source === 'industry'; }).length;
-  // core skills: the ones the projects actually prove, most-used first
+  // how many projects used each skill
   var uses = {};
   (P.PROJECTS || []).forEach(function (p) { (p.tech || []).forEach(function (t) { uses[t] = (uses[t] || 0) + 1; }); });
-  var SOFT = { 'camera-capture': 1, 'tts': 1, 'mobile-ux': 1, 'responsive-ui': 1, 'ai-tools': 1 };
-  var core = SK.filter(function (s) { return uses[s.id] && !SOFT[s.id] && !/progress/i.test(s.name); })
-    .sort(function (a, b) { return uses[b.id] - uses[a.id]; }).slice(0, 15);
-  var chip = function (s) { return '<button type="button" class="chip src-' + esc(s.source) + '" data-skill="' + esc(s.id) + '">' + esc(s.name) + '</button>'; };
+  var chip = function (s) { return '<button type="button" class="chip src-' + esc(s.source) + (uses[s.id] ? ' used' : '') + '" data-skill="' + esc(s.id) + '">' + esc(s.name) + '</button>'; };
 
   $('#cvSections').innerHTML =
     '<section class="cvb" id="cv" aria-labelledby="cv-h">' +
@@ -125,12 +122,12 @@
           AW.map(function (a) { return '<li><b>' + esc(a.title.replace(/\s*\(.*\)/, '')) + '</b><span>' + esc(a.org.replace('Universiti Tun Hussein Onn Malaysia', 'UTHM')) + '</span></li>'; }).join('') +
           '</ul><div class="certs">' + CERTS.map(function (c) { return c.url ? '<a href="' + esc(c.url) + '">' + esc(c.title) + '</a>' : '<span>' + esc(c.title) + '</span>'; }).join('') + '</div></article>' +
         // skills
-        '<article class="tile t-sk reveal" id="skills"><h4>Core skills <span>proven in my projects</span></h4>' +
-          '<div class="chips">' + core.map(chip).join('') + '</div>' +
+        // every skill is on show, grouped by area; the ones a project used carry a dot
+        '<article class="tile t-sk reveal" id="skills"><h4>Skills <span>all ' + SK.length + ' across ' + CATS.length + ' areas · <i class="dot"></i> used in my projects</span></h4>' +
           '<p class="skillnote" id="skillNote" aria-live="polite">Tap a skill to see where I learned it and which projects used it.</p>' +
-          '<details class="more-detail allsk"><summary>Show all ' + SK.length + ' skills across ' + CATS.length + ' areas</summary>' +
+          '<div class="allsk">' +
             CATS.map(function (c) { return '<div class="sk-row"><h5>' + esc(c.label) + '</h5><div class="chips">' + SK.filter(function (s) { return s.cat === c.id; }).map(chip).join('') + '</div></div>'; }).join('') +
-          '</details></article>' +
+          '</div></article>' +
       '</div></section>';
 
   // skills: explain a tapped skill

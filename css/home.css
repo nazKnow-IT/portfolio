@@ -395,3 +395,37 @@ h2{font:800 clamp(36px,5vw,64px)/1 var(--body);letter-spacing:-.035em;margin:0 0
 .mark{letter-spacing:.03em;white-space:nowrap}
 @media (max-width:760px){ .mark{font-size:13px;white-space:normal;line-height:1.15;max-width:12ch} }
 
+/* ---------------- homepage motion (js/home-motion.js)
+   entrances ease out; scroll layers move with transform only */
+.hero-copy h1 .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em;margin-bottom:-.08em}
+.hero-copy h1 .w>span{display:inline-block;transform:translateY(105%);animation:hRise .9s cubic-bezier(.23,1,.32,1) forwards}
+@keyframes hRise{to{transform:none}}
+.hero-copy .hin{opacity:0;transform:translateY(16px);animation:hIn .8s cubic-bezier(.23,1,.32,1) forwards}
+@keyframes hIn{to{opacity:1;transform:none}}
+
+.ticker{overflow:hidden;padding:26px 0;border-bottom:1px solid rgba(232,236,239,.08)}
+.tk-track{display:flex;width:max-content;will-change:transform}
+.tk-track span{font:900 clamp(40px,5.4vw,84px)/1 var(--big);text-transform:uppercase;color:var(--paper);white-space:nowrap;letter-spacing:.005em}
+.tk-track span:nth-child(4n+2){color:#5CE1E6}.tk-track span:nth-child(4n+3){color:#FF4F2E}.tk-track span:nth-child(4n){color:#F5B800}
+.tk-track b{color:var(--cobalt);font-weight:400;font-size:.55em;vertical-align:.35em;padding:0 .5em}
+
+.rise{opacity:0;transform:translateY(26px);transition:opacity .8s cubic-bezier(.23,1,.32,1),transform .8s cubic-bezier(.23,1,.32,1)}
+.rise.in{opacity:1;transform:none}
+.project .proof.rise{transition-delay:.12s}
+.project h3,.cvb-head h3{will-change:transform}
+
+/* skills: every chip shown; the dot marks skills a project used */
+.t-sk h4 span .dot,.t-sk .chip.used::after{display:inline-block;width:6px;height:6px;border-radius:50%;background:#F472B6;vertical-align:middle}
+.t-sk h4 span .dot{margin:0 2px 0 4px}
+.t-sk .chip.used::after{content:"";margin-left:8px}
+.t-sk .skillnote{margin:6px 0 10px}
+.t-sk .chip{opacity:0;transform:translateY(10px) scale(.96);transition:opacity .5s cubic-bezier(.23,1,.32,1),transform .5s cubic-bezier(.23,1,.32,1),border-color .2s,color .2s}
+.t-sk.in .chip{opacity:1;transform:none}
+.t-sk.in .chip:hover{transform:translateY(-2px)}
+.still .t-sk .chip{opacity:1;transform:none}
+
+@media (prefers-reduced-motion:reduce){
+  .hero-copy h1 .w>span,.hero-copy .hin{animation:none;transform:none;opacity:1}
+  .rise,.t-sk .chip{opacity:1;transform:none;transition:none}
+}
+
