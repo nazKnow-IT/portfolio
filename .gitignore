@@ -17,4 +17,4 @@ concept/
 .claude/
 
 # Original design files: tools/build-design.py publishes web-sized copies to assets/design/
-design/
+/design/
