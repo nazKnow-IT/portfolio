@@ -9,7 +9,7 @@ window.DESIGN = {
    "groups": [
     {
      "title": "Luma Clothing",
-     "about": "",
+     "about": "\"Luma\" comes from lumen, light, so the mark is a bright orange L built from angled strokes that point upward like a rising wing. Wide-spaced, clean capitals keep it calm and premium, so it works on tags, shopping bags and storefronts.",
      "items": [
       {
        "title": "Logo",
@@ -39,7 +39,7 @@ window.DESIGN = {
     },
     {
      "title": "LuxeXara",
-     "about": "",
+     "about": "The X is drawn like a single brush stroke with a long, sweeping tail, and a four-point star adds a touch of shine. The engraved-style serif wordmark repeats the X in a larger size, so the name and the mark feel like one piece. Black on black keeps it exclusive rather than loud.",
      "items": [
       {
        "title": "Logo",
@@ -69,7 +69,7 @@ window.DESIGN = {
     },
     {
      "title": "Na'Ema",
-     "about": "",
+     "about": "I designed Na'Ema to feel gentle but refined. The letters are joined into one monogram, so the brand can stand on a label or a stamp without the full name, while the delicate serif wordmark carries the same graceful curves.",
      "items": [
       {
        "title": "Logo",
@@ -99,7 +99,7 @@ window.DESIGN = {
     },
     {
      "title": "Anonmomentpix",
-     "about": "",
+     "about": "The camera is built into the logo, with a shutter aperture as the lens, a small rounded block as the flash, and a monogram drawn from one continuous line that runs underneath like a horizon. The outlined lowercase wordmark keeps it friendly and personal, fitting a name about capturing quiet moments.",
      "items": [
       {
        "title": "Logo",
@@ -129,7 +129,7 @@ window.DESIGN = {
     },
     {
      "title": "Aiman Ice Cream",
-     "about": "",
+     "about": "For a small ice cream business, the logo has to sell on its own. The mascot shows the product in five bright flavours, the chunky letters read easily on a freezer or a motorbike box, and the phone number sits right in the design, so the logo also works as the ad.",
      "items": [
       {
        "title": "Logo",
