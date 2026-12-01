@@ -440,11 +440,12 @@
   addEventListener('scroll', onScroll, { passive: true }); onScroll();
 })();
 
-/* Design work teaser: the first three pieces from the design page (design.data.js) */
+/* Design work teaser: one piece from each of the first sections of the design
+   page (design.data.js), so the three previews show three kinds of work */
 (function () {
   'use strict';
   var secs = (window.DESIGN && window.DESIGN.sections) || [], picks = [], n = 0;
-  secs.forEach(function (s) { s.groups.forEach(function (g) { n += g.items.length; g.items.forEach(function (it) { if (picks.length < 3 && picks.indexOf(it) < 0 && g.items[0] === it) picks.push(it); }); }); });
+  secs.forEach(function (s) { s.groups.forEach(function (g) { n += g.items.length; }); if (picks.length < 3) picks.push(s.groups[0].items[0]); });
   secs.forEach(function (s) { s.groups.forEach(function (g) { g.items.forEach(function (it) { if (picks.length < 3 && picks.indexOf(it) < 0) picks.push(it); }); }); });
   var slots = document.querySelectorAll('.slots div');
   picks.forEach(function (it, i) {
@@ -452,6 +453,6 @@
     slots[i].className = 'filled';
     slots[i].innerHTML = '<img src="' + it.thumb + '" alt="" loading="lazy">';
   });
-  if (n) document.getElementById('designText').textContent = n + ' pieces of posters, logos, apparel and print, on their own page.';
+  if (n) document.getElementById('designText').textContent = n + ' pieces of brand identity, posters, banners and print, on their own page.';
 })();
 
