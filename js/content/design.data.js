@@ -98,30 +98,30 @@ window.DESIGN = {
      ]
     },
     {
-     "title": "Anonmo",
+     "title": "Anonmomentpix",
      "about": "",
      "items": [
       {
        "title": "Logo",
        "caption": "",
-       "src": "assets/design/branding/anonmo/logo.webp",
-       "thumb": "assets/design/branding/anonmo/logo-t.webp",
+       "src": "assets/design/branding/anonmomentpix/logo.webp",
+       "thumb": "assets/design/branding/anonmomentpix/logo-t.webp",
        "w": 3000,
        "h": 2000
       },
       {
        "title": "On the building",
        "caption": "",
-       "src": "assets/design/branding/anonmo/on-the-building.webp",
-       "thumb": "assets/design/branding/anonmo/on-the-building-t.webp",
+       "src": "assets/design/branding/anonmomentpix/on-the-building.webp",
+       "thumb": "assets/design/branding/anonmomentpix/on-the-building-t.webp",
        "w": 3000,
        "h": 2000
       },
       {
        "title": "Stamp",
        "caption": "",
-       "src": "assets/design/branding/anonmo/stamp.webp",
-       "thumb": "assets/design/branding/anonmo/stamp-t.webp",
+       "src": "assets/design/branding/anonmomentpix/stamp.webp",
+       "thumb": "assets/design/branding/anonmomentpix/stamp-t.webp",
        "w": 2500,
        "h": 1800
       }
