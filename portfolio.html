@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portfolio — Mirza Nazeef</title>
+<meta name="description" content="Graphic design by Mirza Nazeef: brand identities, posters, editorial and apparel, alongside the software he builds.">
+<meta name="theme-color" content="#121314">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Portfolio — Mirza Nazeef">
+<meta property="og:description" content="Brand identities, posters, editorial and apparel by Mirza Nazeef.">
+<meta property="og:image" content="https://www.mirzanaz.my/assets/og-image.jpg">
+<meta property="og:url" content="https://www.mirzanaz.my/portfolio.html">
+<link rel="canonical" href="https://www.mirzanaz.my/portfolio.html">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/design.css">
+</head>
+<body>
+
+<nav class="top">
+  <a class="mark" href="./">MIRZA NAZEEF PORTFOLIO</a>
+  <div class="links">
+    <a href="./#work">Projects</a>
+    <a href="portfolio.html" aria-current="page">Portfolio</a>
+    <a class="cv" href="./#contact">Contact</a>
+  </div>
+</nav>
+
+<main id="main">
+  <!-- 1. dark, gold, premium (Senseplus feel) -->
+  <header class="hero">
+    <div class="hero-txt">
+      <p class="eyebrow">Portfolio</p>
+      <h1><span class="ln"><span>Every brand</span></span><span class="ln"><span>begins with</span></span><span class="ln"><span>a <em>mark.</em></span></span></h1>
+      <p class="lede intro-in">Alongside the code, I design identities, posters, magazines and apparel. Here is a selection.</p>
+      <p class="count intro-in" id="count"></p>
+      <div class="row intro-in"><a class="btn gold" href="#brands">See the brands</a><a class="btn line" href="#works">All works</a></div>
+    </div>
+    <div class="orbit" id="orbit" aria-hidden="true"><i class="ring"></i><i class="ring r2"></i></div>
+  </header>
+
+  <!-- gold ticker: drifts on its own and speeds up with the scroll -->
+  <div class="marquee" aria-hidden="true"><div class="mq-track" id="mq"></div></div>
+
+  <section class="brands" id="brands" aria-labelledby="brands-h" hidden>
+    <div class="sec-intro" data-reveal>
+      <p class="eyebrow">Branding</p>
+      <h2 id="brands-h">Brands I've shaped</h2>
+      <p id="brandsAbout"></p>
+    </div>
+    <div id="brandList"></div>
+  </section>
+
+  <!-- 2. light wall of every piece (Studio Feixen feel) -->
+  <section class="works" id="works" aria-labelledby="works-h">
+    <div class="works-head" data-reveal>
+      <h2 id="works-h">Works</h2>
+      <div class="filters" id="filters" role="toolbar" aria-label="Show a type of work"></div>
+    </div>
+    <div class="wall" id="wall"></div>
+    <p class="empty" id="empty" hidden>Pieces are on their way. This page fills itself from my design folder.</p>
+  </section>
+
+  <footer class="cta" data-reveal>
+    <p class="eyebrow">Let's work together</p>
+    <h2>Need a logo, a poster<br>or a whole <em>look?</em></h2>
+    <p>I design as well as build, so the same person can make the brand and the app.</p>
+    <div class="row"><a class="btn gold" href="./#contact">Get in touch</a><a class="btn line" href="./#work">See my software projects</a></div>
+  </footer>
+</main>
+
+<!-- full-size viewer -->
+<div class="viewer" id="viewer" role="dialog" aria-modal="true" aria-labelledby="vTitle" hidden>
+  <button class="v-close" type="button" id="vClose" aria-label="Close">×</button>
+  <button class="v-nav v-prev" type="button" id="vPrev" aria-label="Previous piece">‹</button>
+  <figure>
+    <img id="vImg" alt="">
+    <figcaption>
+      <span class="v-where" id="vWhere"></span>
+      <b id="vTitle"></b>
+      <span id="vCaption"></span>
+      <span class="v-num" id="vNum"></span>
+    </figcaption>
+  </figure>
+  <button class="v-nav v-next" type="button" id="vNext" aria-label="Next piece">›</button>
+</div>
+
+<script src="js/content/design.data.js"></script>
+<script src="js/design.js"></script>
+</body>
+</html>

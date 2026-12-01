@@ -63,8 +63,9 @@
         return '<div><h3>' + esc(cat.label) + '</h3><div class="chips">' + (C.SKILLS || []).filter(function (s) { return s.cat === cat.id; }).map(function (s) {
           return '<button type="button" class="chip src-' + esc(s.source) + '" data-skill="' + esc(s.id) + '">' + esc(s.name) + '</button>'; }).join('') + '</div></div>';
       }).join('') + '</div><p class="skillnote" id="skillNote" aria-live="polite"></p>' },
-    { key: 'design', nav: 'Design', html:
-      '<p class="room-name">Design room</p><h2>Design work</h2><p>Interface, poster and brand pieces are being framed for these easels.</p>' },
+    { key: 'design', nav: 'Portfolio', html:
+      '<p class="room-name">Design room</p><h2>Portfolio</h2><p>Brand identities, posters, shop banners, a magazine and apparel I have designed.</p>' +
+      '<div class="row"><a class="btn" href="../portfolio.html">Open my portfolio</a></div>' },
     { key: 'contact', nav: 'Contact', html:
       '<p class="room-name">Front door</p><h2>Let’s talk.</h2><p>Open to internships in software and AI. I usually reply within a day.</p>' +
       '<div class="row"><a class="btn" href="mailto:' + esc(LINKS.email) + '">Email me</a>' +
