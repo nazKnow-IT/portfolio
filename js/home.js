@@ -439,3 +439,19 @@
   }
   addEventListener('scroll', onScroll, { passive: true }); onScroll();
 })();
+
+/* Design work teaser: the first three pieces from the design page (design.data.js) */
+(function () {
+  'use strict';
+  var secs = (window.DESIGN && window.DESIGN.sections) || [], picks = [], n = 0;
+  secs.forEach(function (s) { s.groups.forEach(function (g) { n += g.items.length; g.items.forEach(function (it) { if (picks.length < 3 && picks.indexOf(it) < 0 && g.items[0] === it) picks.push(it); }); }); });
+  secs.forEach(function (s) { s.groups.forEach(function (g) { g.items.forEach(function (it) { if (picks.length < 3 && picks.indexOf(it) < 0) picks.push(it); }); }); });
+  var slots = document.querySelectorAll('.slots div');
+  picks.forEach(function (it, i) {
+    if (!slots[i]) return;
+    slots[i].className = 'filled';
+    slots[i].innerHTML = '<img src="' + it.thumb + '" alt="" loading="lazy">';
+  });
+  if (n) document.getElementById('designText').textContent = n + ' pieces of posters, logos, apparel and print, on their own page.';
+})();
+

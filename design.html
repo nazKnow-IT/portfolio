@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Design work — Mirza Nazeef</title>
+<meta name="description" content="Graphic design by Mirza Nazeef: posters, logos, apparel and print, alongside the software he builds.">
+<meta name="theme-color" content="#0E1116">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Design work — Mirza Nazeef">
+<meta property="og:description" content="Posters, logos, apparel and print by Mirza Nazeef.">
+<meta property="og:image" content="https://www.mirzanaz.my/assets/og-image.jpg">
+<meta property="og:url" content="https://www.mirzanaz.my/design.html">
+<link rel="canonical" href="https://www.mirzanaz.my/design.html">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@500;800;900&family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/design.css">
+</head>
+<body>
+
+<nav class="top">
+  <a class="mark" href="./">MIRZA NAZEEF PORTFOLIO</a>
+  <div class="links">
+    <a href="./#work">Projects</a>
+    <a href="design.html" aria-current="page">Design</a>
+    <a class="cv" href="./#contact">Contact</a>
+  </div>
+</nav>
+
+<main id="main">
+  <header class="hero">
+    <p class="eyebrow">Alongside the code</p>
+    <h1>Design<br>work</h1>
+    <p class="lede" id="lede">Posters, logos, apparel and print. Pick a section, or open any piece to see it full size.</p>
+    <p class="count" id="count"></p>
+    <div class="stack" id="stack" aria-hidden="true"></div>
+  </header>
+
+  <div class="filters" id="filters" role="toolbar" aria-label="Show a section"></div>
+
+  <div id="sections"></div>
+
+  <section class="empty" id="empty" hidden>
+    <h2>Pieces are on their way</h2>
+    <p>This page fills itself from my design folder. The first sections are being prepared.</p>
+  </section>
+
+  <footer class="cta">
+    <h2>Need a poster, a logo or a whole look?</h2>
+    <p>I design as well as build, so the same person can make the brand and the app.</p>
+    <div class="row">
+      <a class="btn" href="./#contact">Get in touch</a>
+      <a class="btn ghost" href="./#work">See my software projects</a>
+    </div>
+  </footer>
+</main>
+
+<!-- full-size viewer -->
+<div class="viewer" id="viewer" role="dialog" aria-modal="true" aria-labelledby="vTitle" hidden>
+  <button class="v-close" type="button" id="vClose" aria-label="Close">×</button>
+  <button class="v-nav v-prev" type="button" id="vPrev" aria-label="Previous piece">‹</button>
+  <figure>
+    <img id="vImg" alt="">
+    <figcaption>
+      <span class="v-where" id="vWhere"></span>
+      <b id="vTitle"></b>
+      <span id="vCaption"></span>
+      <span class="v-num" id="vNum"></span>
+    </figcaption>
+  </figure>
+  <button class="v-nav v-next" type="button" id="vNext" aria-label="Next piece">›</button>
+</div>
+
+<script src="js/content/design.data.js"></script>
+<script src="js/design.js"></script>
+</body>
+</html>

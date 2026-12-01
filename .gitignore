@@ -15,3 +15,6 @@ drafts/
 # Design concepts and local agent settings (kept on this machine)
 concept/
 .claude/
+
+# Original design files: tools/build-design.py publishes web-sized copies to assets/design/
+design/
