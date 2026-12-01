@@ -60,7 +60,7 @@ h1{margin:0;font:900 clamp(84px,15vw,230px)/.82 var(--big);text-transform:upperc
 .group .about{margin-top:2px;font-size:16px}
 
 /* masonry: every piece keeps its own shape, posters and logos side by side */
-.grid{columns:300px 4;column-gap:16px;margin-top:20px}
+.grid{columns:var(--colw,300px) 5;column-gap:16px;margin-top:20px}
 .piece{display:block;width:100%;break-inside:avoid;margin:0 0 16px;padding:0;border:0;background:var(--card);border-radius:12px;overflow:hidden;
   cursor:zoom-in;text-align:left;color:inherit;font:inherit;position:relative}
 .piece img{display:block;width:100%;height:auto;transition:transform .5s cubic-bezier(.2,.7,.1,1),opacity .4s}
@@ -79,6 +79,20 @@ h1{margin:0;font:900 clamp(84px,15vw,230px)/.82 var(--big);text-transform:upperc
 .btn:hover{transform:translateY(-2px)}
 .btn.ghost{background:none;border:1.5px solid rgba(232,236,239,.4);color:var(--paper)}
 
+/* brand cards: one card per brand, its views cross-fade on hover */
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:18px;margin-top:24px}
+.card{position:relative;display:block;padding:0;border:0;background:var(--card);border-radius:14px;overflow:hidden;cursor:zoom-in;text-align:left;color:inherit;font:inherit}
+.card-pics{position:relative;display:block;aspect-ratio:3/2;overflow:hidden;background:#0B0E13}
+.card-pics img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.02);transition:opacity .6s,transform 1.2s cubic-bezier(.2,.7,.1,1)}
+.card-pics img.on{opacity:1;transform:none}
+.card:hover .card-pics img.on{transform:scale(1.04)}
+.card-txt{display:flex;flex-direction:column;gap:2px;padding:16px 18px 18px}
+.card-txt b{font:800 28px/1 var(--big);text-transform:uppercase;letter-spacing:.01em}
+.card-txt small{color:var(--dim);font-size:14px}
+.dots{position:absolute;top:14px;right:14px;display:flex;gap:6px;padding:6px 8px;border-radius:999px;background:rgba(14,17,22,.55);backdrop-filter:blur(6px)}
+.dots i{width:6px;height:6px;border-radius:50%;background:rgba(232,236,239,.4);transition:background .3s}
+.dots i.on{background:var(--paper)}
+
 /* full-size viewer */
 .viewer{position:fixed;inset:0;z-index:50;background:rgba(8,10,13,.985);display:grid;grid-template-columns:72px 1fr 72px;align-items:center}
 .viewer[hidden]{display:none}
@@ -90,6 +104,7 @@ h1{margin:0;font:900 clamp(84px,15vw,230px)/.82 var(--big);text-transform:upperc
 .v-num{margin-left:auto}
 .v-nav,.v-close{border:0;background:rgba(232,236,239,.08);color:var(--paper);cursor:pointer;border-radius:999px;font:400 30px/1 var(--body)}
 .v-nav{width:52px;height:52px;justify-self:center}
+.v-nav[hidden]{display:none}
 .v-nav:hover,.v-close:hover{background:rgba(232,236,239,.18)}
 .v-close{position:absolute;top:16px;right:16px;width:46px;height:46px;z-index:2}
 
@@ -102,6 +117,8 @@ h1{margin:0;font:900 clamp(84px,15vw,230px)/.82 var(--big);text-transform:upperc
   .hero{padding-top:120px}
   .sec{scroll-margin-top:110px}
   .grid{columns:2;column-gap:10px}
+  .cards{gap:12px}
+  .card-txt b{font-size:24px}
   .piece{margin-bottom:10px;border-radius:10px}
   .piece .tag{display:none}
   .viewer{grid-template-columns:1fr}
