@@ -15,6 +15,9 @@ How to fill design/ (the folder itself stays on this computer, see .gitignore):
           logo.png
           wall mockup.jpg
 
+skip.txt inside a folder lists files to leave off the page, one per line (flat
+originals of a mockup, for example). A folder called raw is never published.
+
 Images: .png .jpg .jpeg .webp (export .psd / .ai files as PNG or JPG first).
 The script writes web-sized copies to assets/design/ and the list the page reads
 to js/content/design.data.js. Run it again whenever the folder changes.
@@ -69,10 +72,15 @@ def save(im, path, size, by_width=False):
 
 def images_in(folder, out_dir, web_dir):
     items, used = [], set()
+    skip_file = os.path.join(folder, 'skip.txt')
+    skip = set()
+    if os.path.isfile(skip_file):
+        with open(skip_file, encoding='utf-8-sig') as f:
+            skip = {line.strip().lower() for line in f if line.strip()}
     for name in sorted(os.listdir(folder), key=order_key):
         path = os.path.join(folder, name)
         ext = os.path.splitext(name)[1].lower()
-        if not os.path.isfile(path):
+        if not os.path.isfile(path) or name.lower() in skip:
             continue
         if ext in LATER:
             skipped.append(os.path.relpath(path, SRC) + '  (export it as PNG or JPG)')
@@ -114,7 +122,7 @@ def main():
     if os.path.isdir(SRC):
         for sec in sorted(os.listdir(SRC), key=order_key):
             sec_path = os.path.join(SRC, sec)
-            if not os.path.isdir(sec_path) or sec.startswith('.'):
+            if not os.path.isdir(sec_path) or sec.startswith('.') or sec.lower() == 'raw':
                 continue
             s_slug = slug(sec)
             web = 'assets/design/' + s_slug

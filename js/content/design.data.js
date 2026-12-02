@@ -215,7 +215,7 @@ window.DESIGN = {
   {
    "title": "Banners",
    "slug": "banners",
-   "about": "Shop banners for local Malaysian businesses.",
+   "about": "Banners, buntings and menus for Malaysian shops, schools and events.",
    "groups": [
     {
      "title": "",
@@ -244,6 +244,102 @@ window.DESIGN = {
        "thumb": "assets/design/banners/the-sum-kitchen-t.webp",
        "w": 4000,
        "h": 3000
+      },
+      {
+       "title": "Asam Pedas Daus 2000",
+       "caption": "",
+       "src": "assets/design/banners/asam-pedas-daus-2000.webp",
+       "thumb": "assets/design/banners/asam-pedas-daus-2000-t.webp",
+       "w": 4000,
+       "h": 3000
+      },
+      {
+       "title": "Badminton Beregu tournament",
+       "caption": "",
+       "src": "assets/design/banners/badminton-beregu-tournament.webp",
+       "thumb": "assets/design/banners/badminton-beregu-tournament-t.webp",
+       "w": 4000,
+       "h": 3000
+      },
+      {
+       "title": "Laman Rezeki menu",
+       "caption": "",
+       "src": "assets/design/banners/laman-rezeki-menu.webp",
+       "thumb": "assets/design/banners/laman-rezeki-menu-t.webp",
+       "w": 4000,
+       "h": 3000
+      },
+      {
+       "title": "Ais Boba and Lokcing",
+       "caption": "",
+       "src": "assets/design/banners/ais-boba-and-lokcing.webp",
+       "thumb": "assets/design/banners/ais-boba-and-lokcing-t.webp",
+       "w": 4000,
+       "h": 3000
+      },
+      {
+       "title": "Burger Kampung",
+       "caption": "",
+       "src": "assets/design/banners/burger-kampung.webp",
+       "thumb": "assets/design/banners/burger-kampung-t.webp",
+       "w": 4000,
+       "h": 3000
+      },
+      {
+       "title": "Burger Kampung poster",
+       "caption": "",
+       "src": "assets/design/banners/burger-kampung-poster.webp",
+       "thumb": "assets/design/banners/burger-kampung-poster-t.webp",
+       "w": 1600,
+       "h": 2000
+      },
+      {
+       "title": "Santan Segar",
+       "caption": "",
+       "src": "assets/design/banners/santan-segar.webp",
+       "thumb": "assets/design/banners/santan-segar-t.webp",
+       "w": 4000,
+       "h": 3000
+      },
+      {
+       "title": "Year-end Eyewear Promotion",
+       "caption": "",
+       "src": "assets/design/banners/year-end-eyewear-promotion.webp",
+       "thumb": "assets/design/banners/year-end-eyewear-promotion-t.webp",
+       "w": 4000,
+       "h": 3000
+      },
+      {
+       "title": "Maulidur Rasul",
+       "caption": "",
+       "src": "assets/design/banners/maulidur-rasul.webp",
+       "thumb": "assets/design/banners/maulidur-rasul-t.webp",
+       "w": 4000,
+       "h": 3000
+      },
+      {
+       "title": "STPM Graduation, SMK Senggarang",
+       "caption": "",
+       "src": "assets/design/banners/stpm-graduation-smk-senggarang.webp",
+       "thumb": "assets/design/banners/stpm-graduation-smk-senggarang-t.webp",
+       "w": 4000,
+       "h": 3000
+      },
+      {
+       "title": "Southern Radiology Bowling Battle",
+       "caption": "",
+       "src": "assets/design/banners/southern-radiology-bowling-battle.webp",
+       "thumb": "assets/design/banners/southern-radiology-bowling-battle-t.webp",
+       "w": 1600,
+       "h": 2000
+      },
+      {
+       "title": "Warung Sinaran Tomyam",
+       "caption": "",
+       "src": "assets/design/banners/warung-sinaran-tomyam.webp",
+       "thumb": "assets/design/banners/warung-sinaran-tomyam-t.webp",
+       "w": 1600,
+       "h": 2000
       }
      ]
     }
