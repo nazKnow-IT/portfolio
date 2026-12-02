@@ -174,7 +174,7 @@
     var facts = App.el('dl', null, []);
     [['Role', p.role], ['Status', p.status], ['Period', p.period],
      ['Type', (p.categories || []).map(function (c) { return (App.categories[c] || {}).label; }).join(', ')],
-     ['Solo work', p.solo ? 'Built independently' : 'Team or client project']].forEach(function (row) {
+     ['Built by', p.solo ? 'Me, independently' : 'Team or client project']].forEach(function (row) {
       if (!row[1]) return;
       facts.appendChild(App.el('div', { class: 'fact' }, [
         App.el('dt', { text: row[0] }), App.el('dd', { text: row[1] })

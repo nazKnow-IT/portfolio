@@ -49,10 +49,10 @@
       id: 'signspeak',
       title: 'SignSpeak',
       subtitle: 'Real-time Bahasa Isyarat Malaysia recognition and two-way translation',
-      status: 'Final year project · in development',
+      status: 'Degree final year project · in development',
       period: '2025',
-      role: 'Project lead — app, backend and model pipeline',
-      solo: false,
+      role: 'Solo developer — app, backend and model pipeline',
+      solo: true,
       categories: ['academic', 'mobile', 'ai', 'data'],
       featured: true,
       cover: 'assets/projects/signspeak-cover.jpg',
@@ -162,7 +162,7 @@
         'Designing the API contract first let the client and the model evolve independently'
       ],
       links: { repo: '', demo: 'https://signspeak-pied-ten.vercel.app' },
-      verify: 'Supervisor and teammates are not credited on the site. The CV names your project '
+      verify: 'Solo final year project; the supervisor is not credited on the site. The CV names your project '
         + 'supervisor in its References block — add her to the credits only with her permission. '
         + 'The Gold Medal belongs to the POS project, not this one.'
     },
