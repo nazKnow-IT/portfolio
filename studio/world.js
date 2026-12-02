@@ -375,10 +375,17 @@
       hang(w, x, 1.1, 0, 1.9, 1.3, -.08);
     });
     // pictures load once, when the visitor comes near this room
+    // cut-out pieces have no background of their own: print them on a pale card
+    function onCard(t) {
+      var c = document.createElement('canvas'), x = c.getContext('2d'); c.width = t.image.width; c.height = t.image.height;
+      x.fillStyle = '#E4E4E0'; x.fillRect(0, 0, c.width, c.height);
+      x.drawImage(t.image, c.width * .04, c.height * .04, c.width * .92, c.height * .92);
+      var n = new THREE.CanvasTexture(c); n.encoding = THREE.sRGBEncoding; n.anisotropy = 8; return n;
+    }
     function loadWorks() {
       works.forEach(function (w) {
         if (w.asked) return; w.asked = true;
-        loader.load('../' + w.it.thumb, function (t) { t.encoding = THREE.sRGBEncoding; t.anisotropy = 8; w.mesh.material.map = t; w.mesh.material.color.set('#FFFFFF'); w.mesh.material.needsUpdate = true; });
+        loader.load('../' + w.it.thumb, function (t) { t.encoding = THREE.sRGBEncoding; t.anisotropy = 8; w.mesh.material.map = w.it.cut ? onCard(t) : t; w.mesh.material.color.set('#FFFFFF'); w.mesh.material.needsUpdate = true; });
       });
     }
     person(design, 3.4, 2.4, Math.PI * 1.2, { walk: { from: -3.2, to: 3.4, speed: .8, face: Math.PI } }); person(design, -.2, -3.2, Math.PI * .8);

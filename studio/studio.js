@@ -106,7 +106,7 @@
   function openWork(i) {
     var w = W.works[i]; if (!w) return;
     workFrom = document.activeElement;
-    $('#workImg').src = '../' + w.it.src; $('#workImg').alt = w.name;
+    $('#workImg').src = '../' + w.it.src; $('#workImg').alt = w.name; $('#workImg').className = w.it.cut ? 'cut' : '';
     $('#workCap').textContent = w.name + ' · ' + w.kind;
     workModal.hidden = false; $('#closeWork').focus();
   }

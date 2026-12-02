@@ -85,6 +85,7 @@ em{font-style:italic;color:var(--gold)}
   transition:background .25s,transform .25s}
 .tile[hidden]{display:none}
 .tile img{display:block;width:100%;height:auto;border-radius:2px;box-shadow:0 10px 24px rgba(0,0,0,.12);transition:transform .4s cubic-bezier(.2,.7,.1,1),opacity .4s}
+.tile img.cut{border-radius:0;box-shadow:none;filter:drop-shadow(0 10px 12px rgba(0,0,0,.2))}
 .tile img.loading{opacity:0}
 .tile:hover{background:#D8D8D4}
 .tile:hover img{transform:scale(1.025) rotate(-.6deg)}
@@ -103,7 +104,8 @@ em{font-style:italic;color:var(--gold)}
 .viewer[hidden]{display:none}
 .viewer figure{margin:0;height:100vh;height:100dvh;display:grid;grid-template-rows:1fr auto;gap:14px;padding:24px 0 22px;min-width:0}
 .viewer img{width:100%;height:100%;min-height:0;object-fit:contain}
-.viewer figcaption{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;font-size:15px;color:var(--dim)}
+.viewer img.cut{background:var(--tile);border-radius:14px;padding:24px;box-sizing:border-box}
+.viewer figcaption{:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;font-size:15px;color:var(--dim)}
 .viewer figcaption b{color:var(--cream);font:600 19px var(--serif)}
 .v-where{color:var(--gold);font-weight:600}
 .v-num{margin-left:auto}

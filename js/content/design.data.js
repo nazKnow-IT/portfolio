@@ -425,80 +425,90 @@ window.DESIGN = {
        "caption": "",
        "src": "assets/design/apparel/muiz-faka-jersey.webp",
        "thumb": "assets/design/apparel/muiz-faka-jersey-t.webp",
-       "w": 5000,
-       "h": 5000
+       "w": 1844,
+       "h": 1760,
+       "cut": true
       },
       {
        "title": "Senggarang United FC, blue",
        "caption": "",
        "src": "assets/design/apparel/senggarang-united-fc-blue.webp",
        "thumb": "assets/design/apparel/senggarang-united-fc-blue-t.webp",
-       "w": 806,
-       "h": 806
+       "w": 1260,
+       "h": 1193,
+       "cut": true
       },
       {
        "title": "Senggarang United FC, black and red",
        "caption": "",
        "src": "assets/design/apparel/senggarang-united-fc-black-and-red.webp",
        "thumb": "assets/design/apparel/senggarang-united-fc-black-and-red-t.webp",
-       "w": 807,
-       "h": 810
+       "w": 1260,
+       "h": 1193,
+       "cut": true
       },
       {
        "title": "SVVTMC Johor",
        "caption": "",
        "src": "assets/design/apparel/svvtmc-johor.webp",
        "thumb": "assets/design/apparel/svvtmc-johor-t.webp",
-       "w": 811,
-       "h": 811
+       "w": 1260,
+       "h": 1193,
+       "cut": true
       },
       {
        "title": "MyGenom polo",
        "caption": "",
        "src": "assets/design/apparel/mygenom-polo.webp",
        "thumb": "assets/design/apparel/mygenom-polo-t.webp",
-       "w": 804,
-       "h": 804
+       "w": 1277,
+       "h": 1169,
+       "cut": true
       },
       {
        "title": "Prauniversiti polo",
        "caption": "",
        "src": "assets/design/apparel/prauniversiti-polo.webp",
        "thumb": "assets/design/apparel/prauniversiti-polo-t.webp",
-       "w": 988,
-       "h": 913
+       "w": 1277,
+       "h": 1169,
+       "cut": true
       },
       {
        "title": "Tingkatan Enam polo",
        "caption": "",
        "src": "assets/design/apparel/tingkatan-enam-polo.webp",
        "thumb": "assets/design/apparel/tingkatan-enam-polo-t.webp",
-       "w": 885,
-       "h": 893
+       "w": 1277,
+       "h": 1169,
+       "cut": true
       },
       {
        "title": "JPPT6 polo",
        "caption": "",
        "src": "assets/design/apparel/jppt6-polo.webp",
        "thumb": "assets/design/apparel/jppt6-polo-t.webp",
-       "w": 811,
-       "h": 805
+       "w": 1277,
+       "h": 1169,
+       "cut": true
       },
       {
        "title": "Pendidikan Khas, SMK Senggarang",
        "caption": "",
        "src": "assets/design/apparel/pendidikan-khas-smk-senggarang.webp",
        "thumb": "assets/design/apparel/pendidikan-khas-smk-senggarang-t.webp",
-       "w": 808,
-       "h": 808
+       "w": 1277,
+       "h": 1169,
+       "cut": true
       },
       {
        "title": "AD jersey",
        "caption": "",
        "src": "assets/design/apparel/ad-jersey.webp",
        "thumb": "assets/design/apparel/ad-jersey-t.webp",
-       "w": 810,
-       "h": 803
+       "w": 1260,
+       "h": 1193,
+       "cut": true
       }
      ]
     }

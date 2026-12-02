@@ -12,6 +12,7 @@
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function isBrands(s) { return s.groups.length > 1 && s.groups.every(function (g) { return g.title; }); }
   function img(it, cls, lazy) {
+    if (it.cut) cls = (cls ? cls + ' ' : '') + 'cut';
     return '<img' + (cls ? ' class="' + cls + '"' : '') + ' src="' + esc(it.thumb) + '" alt="' + esc(it.title) + '" width="' + it.w + '" height="' + it.h + '"' + (lazy === false ? '' : ' loading="lazy"') + ' decoding="async">';
   }
 
@@ -188,7 +189,7 @@
   var v = $('#viewer'), list = [], cur = 0, opener = null;
   function paint() {
     var p = all[list[cur]];
-    $('#vImg').src = p.it.src; $('#vImg').alt = p.it.title;
+    $('#vImg').src = p.it.src; $('#vImg').alt = p.it.title; $('#vImg').className = p.it.cut ? 'cut' : '';
     $('#vWhere').textContent = p.where;
     $('#vTitle').textContent = p.it.title;
     $('#vCaption').textContent = p.it.caption || '';

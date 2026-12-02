@@ -112,6 +112,8 @@ def images_in(folder, out_dir, web_dir):
             'thumb': web_dir + '/' + base + '-t.webp',
             'w': w, 'h': h,
         })
+        if im.mode == 'RGBA' and im.getchannel('A').getextrema()[0] < 8:
+            items[-1]['cut'] = True          # cut out: the page shows it without a picture frame
     return items
 
 
