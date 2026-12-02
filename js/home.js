@@ -19,7 +19,7 @@
   var ACCENT = { 'signspeak': '#5CE1E6', 'coop-pos': '#FFB547', 'teampilot': '#FF4F2E', 'dapurkita': '#F5B800' };
   var SHORT = { 'coop-pos': 'Coop POS' };
   // honest notes for projects whose picture is not a real screenshot
-  var IMAGE_NOTE = { 'dapurkita': 'Still being built. The screenshot uses the app’s own sample pantry.', 'coop-pos': 'The picture is an illustration. The live system runs inside the UTHM cooperative store and isn’t public.' };
+  var IMAGE_NOTE = { 'dapurkita': 'Still being built. The screenshot uses the app’s own sample pantry.', 'coop-pos': 'The picture and live demo are my 2026 rebuild in Next.js, with sample data. The text describes the original system.' };
   var skillName = {};
   (C && C.SKILLS || []).forEach(function (s) { skillName[s.id] = s.name; });
   (P && P.EXTRA_TECHS || []).forEach(function (s) { skillName[s.id] = s.name; });
@@ -44,7 +44,10 @@
       (p.video
         // a real demo beats a cover: play the project's own video, with sound, only when asked
         ? '<video class="shot" src="' + p.video.src + '" poster="' + p.video.poster + '" controls preload="none" playsinline aria-label="' + esc(p.video.caption || (p.title + ' demo video')) + '"></video>'
-        : '<img class="shot" src="' + img.src + '" alt="' + esc(img.alt) + '" loading="lazy">') +
+        // with a live demo, the screenshot itself opens it
+        : p.links && p.links.demo
+          ? '<a class="shot" href="' + esc(p.links.demo) + '" target="_blank" rel="noopener" aria-label="Open the live demo of ' + esc(p.title) + '"><img src="' + img.src + '" alt="' + esc(img.alt) + '" loading="lazy" width="1440" height="900"></a>'
+          : '<img class="shot" src="' + img.src + '" alt="' + esc(img.alt) + '" loading="lazy">') +
       '<div class="copy">' +
         '<p class="status">' + esc(p.status) + '</p>' +
         '<p class="line"><span>' + esc(p.subtitle) + '</span></p>' +
@@ -55,7 +58,7 @@
         // proof a recruiter can click: the write-up, plus code, a live demo or the demo video where they exist
         '<div class="proof"><a class="more" href="work.html#/project/' + p.id + '">Read how I built it</a>' +
         (p.video ? '<button type="button" class="ghostbtn" data-play="' + p.id + '">Watch the demo</button>' : '') +
-        (p.links && p.links.demo ? '<a class="ghostbtn" href="' + esc(p.links.demo) + '">Live demo</a>' : '') +
+        (p.links && p.links.demo ? '<a class="ghostbtn" href="' + esc(p.links.demo) + '" target="_blank" rel="noopener">Live demo</a>' : '') +
         (p.links && p.links.repo ? '<a class="ghostbtn" href="' + esc(p.links.repo) + '">Code on GitHub</a>' : '') +
         '</div>' +
       '</div></section>';

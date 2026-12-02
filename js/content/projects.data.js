@@ -173,7 +173,7 @@
       solo: false,
       categories: ['academic', 'web', 'data'],
       featured: true,
-      cover: 'assets/covers/coop-pos.svg',
+      cover: 'assets/projects/coop-overview.jpg',
       tech: ['php', 'mysql', 'javascript', 'bootstrap', 'html5', 'css3', 'responsive-ui', 'rbac', 'hardware-integration', 'analytics-dashboards', 'uat', 'local-server', 'excel'],
       summary: 'A web-based inventory and point-of-sale system running a campus retail operation: '
         + 'barcode checkout, four access roles, automatic replenishment alerts and a sales '
@@ -228,10 +228,13 @@
         ]
       },
       gallery: [
-        { src: 'assets/diagrams/coop-pos-flow.svg', alt: 'System flow for the POS: scanner, PHP application, MySQL ledger and dashboards', caption: 'System architecture — drawn from the implemented modules', kind: 'diagram' },
-        { src: 'assets/covers/coop-pos.svg', alt: 'Abstract cover showing a receipt and barcode motif', caption: 'Project cover — concept illustration, not a screenshot of the deployed system', kind: 'concept' }
+        { src: 'assets/projects/coop-overview.jpg', alt: 'Coop Pagoh overview screen with 30-day sales, items that need attention and the products that run out soonest', caption: 'Overview (2026 rebuild in Next.js, sample data)', kind: 'screenshot' },
+        { src: 'assets/projects/coop-sell.jpg', alt: 'Coop Pagoh selling screen with a product grid and the current sale', caption: 'Selling screen (2026 rebuild in Next.js, sample data)', kind: 'screenshot' },
+        { src: 'assets/projects/coop-inventory.jpg', alt: 'Coop Pagoh inventory table with shelf stock measured against each minimum', caption: 'Inventory against minimum levels (2026 rebuild in Next.js, sample data)', kind: 'screenshot' },
+        { src: 'assets/projects/coop-reports.jpg', alt: 'Coop Pagoh sales analysis with sales over time, categories and best sellers', caption: 'Sales analysis (2026 rebuild in Next.js, sample data)', kind: 'screenshot' },
+        { src: 'assets/diagrams/coop-pos-flow.svg', alt: 'System flow for the POS: scanner, PHP application, MySQL ledger and dashboards', caption: 'Architecture of the original PHP system — drawn from the implemented modules', kind: 'diagram' }
       ],
-      galleryNote: 'Screenshots of the running system are not published yet (it is campus infrastructure). Add them at assets/projects/coop-pos-1.png if you are cleared to show them.',
+      galleryNote: 'The screenshots and live demo are Coop Pagoh, my 2026 rebuild of this system in Next.js and Postgres, with sample data. The details on this page describe the original PHP system that won the Gold Medal.',
       challenges: [
         {
           problem: 'Manual data entry was where the errors lived, so removing it had to be genuine rather than a second input box.',
@@ -268,8 +271,8 @@
         'Permission checks belong in one place; duplicating them across pages is how leaks happen',
         'Watching a real cashier use the system found bugs that no amount of self-testing surfaced'
       ],
-      links: { repo: '', demo: '' },
-      verify: 'The store name and any live URL are not on the CV. Add the deployment period and a supervisor signature if you want the award independently checkable.'
+      links: { repo: '', demo: 'https://coop-pagoh.vercel.app' },
+      verify: 'The live demo is the 2026 rebuild. Add the deployment period and a supervisor signature if you want the award independently checkable.'
     },
 
     {

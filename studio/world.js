@@ -253,7 +253,7 @@
     var gallery = room('gallery', 'Projects');
     var SCREENS = [
       { id: 'signspeak', x: -2.9, img: '../assets/covers/signspeak.svg' },
-      { id: 'coop-pos', x: 0, img: '../assets/covers/coop-pos.svg' },
+      { id: 'coop-pos', x: 0, img: '../assets/projects/coop-overview.jpg' },
       { id: 'teampilot', x: 2.9, img: '../assets/projects/teampilot-1.jpg', crop: .32 }
     ];
     SCREENS.forEach(function (s) {

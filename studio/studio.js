@@ -24,7 +24,8 @@
   var more = function (p) { return '<a class="btn ghost" href="../work.html#/project/' + p.id + '">Read how I built it</a>'; };
   function projectPanel(id) {
     var p = proj(id);
-    return '<p class="room-name">Project gallery</p><h2>' + esc(p.title) + '</h2><p>' + esc(p.summary) + '</p>' + facts(p) + tags(p) + more(p);
+    return '<p class="room-name">Project gallery</p><h2>' + esc(p.title) + '</h2><p>' + esc(p.summary) + '</p>' + facts(p) + tags(p) +
+      '<div class="row">' + more(p) + (p.links && p.links.demo ? '<a class="btn" href="' + esc(p.links.demo) + '" target="_blank" rel="noopener">Live demo</a>' : '') + '</div>';
   }
   var md = proj('mydompet');
   var STOPS = [
