@@ -21,7 +21,7 @@
   var facts = function (p) { return '<div class="facts">' + ((p.results && p.results.metrics) || []).slice(0, 3).map(function (m) { return '<div><b>' + esc(m.v) + '</b><span>' + esc(m.k) + '</span></div>'; }).join('') + '</div>'; };
   var skillName = {}; (C.SKILLS || []).concat(P.EXTRA_TECHS || []).forEach(function (s) { skillName[s.id] = s.name; });
   var tags = function (p) { return '<div class="tags">' + (p.tech || []).slice(0, 6).map(function (t) { return '<span>' + esc(skillName[t] || t) + '</span>'; }).join('') + '</div>'; };
-  var more = function (p) { return '<a class="btn ghost" href="../#/project/' + p.id + '">Read how I built it</a>'; };
+  var more = function (p) { return '<a class="btn ghost" href="../work.html#/project/' + p.id + '">Read how I built it</a>'; };
   function projectPanel(id) {
     var p = proj(id);
     return '<p class="room-name">Project gallery</p><h2>' + esc(p.title) + '</h2><p>' + esc(p.summary) + '</p>' + facts(p) + tags(p) + more(p);

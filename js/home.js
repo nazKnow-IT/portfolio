@@ -53,7 +53,7 @@
         '<p class="tags">' + esc(tags) + '</p>' +
         (IMAGE_NOTE[p.id] ? '<p class="imgnote">' + esc(IMAGE_NOTE[p.id]) + '</p>' : '') +
         // proof a recruiter can click: the write-up, plus code, a live demo or the demo video where they exist
-        '<div class="proof"><a class="more" href="#/project/' + p.id + '">Read how I built it</a>' +
+        '<div class="proof"><a class="more" href="work.html#/project/' + p.id + '">Read how I built it</a>' +
         (p.video ? '<button type="button" class="ghostbtn" data-play="' + p.id + '">Watch the demo</button>' : '') +
         (p.links && p.links.demo ? '<a class="ghostbtn" href="' + esc(p.links.demo) + '">Live demo</a>' : '') +
         (p.links && p.links.repo ? '<a class="ghostbtn" href="' + esc(p.links.repo) + '">Code on GitHub</a>' : '') +
