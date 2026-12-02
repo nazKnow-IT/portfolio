@@ -70,7 +70,7 @@
       p.rotation.y += d * Math.min(1, dt * 6);
       u.gait = (u.gait || 0) + (going - (u.gait || 0)) * Math.min(1, dt * 7);
       var s = Math.sin(t * 7 * w.speed + u.bob) * .55 * u.gait;
-      u.legL.rotation.x = s; u.legR.rotation.x = -s; u.legL.position.z = -s * .22; u.legR.position.z = s * .22;
+      u.legL.rotation.x = s; u.legR.rotation.x = -s;
       u.armL.rotation.x = -s * .8; u.armR.rotation.x = s * .8;
     }
 
@@ -101,7 +101,7 @@
         u.head.rotation.y = Math.sin(t * .55 + u.bob) * .45 + Math.sin(t * .23 + u.bob * 2) * .2;
         if (u.walk) walk(p, t, dt);
         else if (u.seated && u.types) { u.armL.rotation.x = -.95 + Math.sin(t * 11 + n) * .1; u.armR.rotation.x = -.95 + Math.sin(t * 9.4 + n * 2) * .1; }
-        else if (!u.seated && !u.waves) { u.armL.rotation.z = .12 + Math.sin(t * 1.6 + u.bob) * .05; u.armR.rotation.z = -.12 - Math.sin(t * 1.6 + u.bob) * .05; }
+        else if (!u.seated && !u.waves) { u.armL.rotation.z = -.14 - Math.sin(t * 1.6 + u.bob) * .03; u.armR.rotation.z = .14 + Math.sin(t * 1.6 + u.bob) * .03; }
       });
 
       // the laptop is closed until the visitor sits down at the desk

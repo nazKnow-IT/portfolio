@@ -9,8 +9,6 @@
     orange: '#EC6A1E', orangeSoft: '#F7B486', ink: '#22262D', wood: '#E3C9A6', woodDark: '#B98E62',
     leaf: '#9DCB8C', leaf2: '#7FB673', glass: '#C9DCE3', metal: '#D9DDE2', grey: '#B9B2A8', road: '#E1DBD2'
   };
-  var SKIN = ['#E8B994', '#C99573', '#A9744F', '#F1C9A5'];
-  var SHIRTS = ['#F07A2B', '#4C6FFF', '#7FB673', '#F2C14E', '#E86F8C', '#5FB3B3', '#FFFFFF'];
 
   window.StudioWorld = function (canvas, C) {
     C = C || {};
@@ -85,30 +83,12 @@
 
     /* ---------------------------------------------- characters and props */
     var people = [], spinners = [], wavers = [], plants = [], trees = [], signs = [], rooms = {};
-    var CAPS = {};
-    function capsule(r, len) { var k = r + '|' + len; return CAPS[k] || (CAPS[k] = new THREE.CapsuleGeometry(r, len, 6, 12)); }
-    var HEAD = new THREE.SphereGeometry(.25, 24, 18), HAIR = new THREE.SphereGeometry(.265, 24, 12, 0, Math.PI * 2, 0, Math.PI * .5);
     var n = 0;
     function person(parent, x, z, rotY, o) {
       o = o || {}; n++;
-      var g = new THREE.Group(); g.position.set(x, 0, z); g.rotation.y = rotY || 0;
-      var shirt = o.shirt || SHIRTS[n % SHIRTS.length], skin = o.skin || SKIN[n % SKIN.length], pants = o.pants || '#3A4150';
-      var legL, legR;
-      if (o.seated) {
-        mesh(capsule(.1, .42), pants, -.13, .58, .25, g).rotation.x = Math.PI / 2;
-        mesh(capsule(.1, .42), pants, .13, .58, .25, g).rotation.x = Math.PI / 2;
-        mesh(capsule(.09, .3), pants, -.13, .3, .5, g); mesh(capsule(.09, .3), pants, .13, .3, .5, g);
-      } else {
-        legL = mesh(capsule(.1, .5), pants, -.13, .36, 0, g); legR = mesh(capsule(.1, .5), pants, .13, .36, 0, g);
-      }
-      var body = mesh(capsule(.26, .38), shirt, 0, o.seated ? .98 : 1.02, 0, g);
-      var armL = mesh(capsule(.08, .42), shirt, -.34, 1.02, 0, g); armL.rotation.z = .12;
-      var armR = mesh(capsule(.08, .42), shirt, .34, 1.02, 0, g); armR.rotation.z = -.12;
-      var head = new THREE.Group(); head.position.y = 1.6; g.add(head);   // turns on its own (motion.js)
-      mesh(HEAD, skin, 0, 0, 0, head);
-      var hair = mesh(HAIR, o.hair || '#2A2522', 0, .02, -.02, head); hair.rotation.x = -.25;
-      if (o.cap) { rbox(.5, .06, .5, COL.ink, 0, .3, 0, head, .02); rbox(.28, .12, .28, COL.ink, 0, .23, 0, head, .03); }
-      g.userData = { bob: Math.random() * 6, armL: armL, armR: armR, legL: legL, legR: legR, head: head, body: body, seated: !!o.seated, types: !!o.types, waves: !!o.wave };
+      var g = window.StudioPeople.make({ who: o.me ? 'mirza' : n, seated: o.seated, cap: o.cap });
+      g.position.set(x, 0, z); g.rotation.y = rotY || 0;
+      Object.assign(g.userData, { bob: Math.random() * 6, seated: !!o.seated, types: !!o.types, waves: !!o.wave });
       if (o.walk) g.userData.walk = Object.assign({ axis: 'x', dir: 1, speed: .9, rest: 0 }, o.walk);
       parent.add(g); people.push(g); if (o.wave) wavers.push(g); return g;
     }
@@ -253,7 +233,7 @@
     picture('../assets/projects/mydompet-1.jpg', 1.4, .86, 0, .48, .025, lidG);
     rbox(.36, .7, .05, COL.ink, 1.15, 1.18, -2.75, deskRoom, .05).rotation.x = -.2;
     chair(deskRoom, -.3, -1.2, Math.PI, COL.orange);
-    person(deskRoom, -.3, -1.25, Math.PI, { seated: true, types: true, shirt: '#4C6FFF' });
+    person(deskRoom, -.3, -1.25, Math.PI, { seated: true, types: true, me: true });
     plant(deskRoom, 3.4, -3.6, 1.2); plant(deskRoom, -3.5, 3, .9);
     rbox(2.4, .06, 1.6, '#E9E0D4', 0, .03, -1, deskRoom, .03);
 
@@ -286,7 +266,7 @@
     var cap = new THREE.Group(); cap.position.set(-1.3, 2.05, -2.8); eduRoom.add(cap);
     rbox(.4, .2, .4, COL.ink, 0, 0, 0, cap, .04); rbox(.8, .05, .8, COL.ink, 0, .12, 0, cap, .02); spinners.push(cap);
     var banner = board(['UTHM', 'Universiti Tun Hussein Onn Malaysia'], 3.1, .95, { sizes: [92, 27] }); banner.position.set(0, 2.25, -4.36); eduRoom.add(banner);
-    person(eduRoom, 3, -1.2, -.6, { cap: true, shirt: COL.ink }); person(eduRoom, -3.6, -1, .4, { walk: { axis: 'z', from: -1.2, to: 3, speed: .7 } });
+    person(eduRoom, 3, -1.2, -.6, { cap: true, me: true }); person(eduRoom, -3.6, -1, .4, { walk: { axis: 'z', from: -1.2, to: 3, speed: .7 } });
     for (var cr = 0; cr < 2; cr++) for (var cc = 0; cc < 4; cc++) chair(eduRoom, -2.4 + cc * 1.6, .8 + cr * 1.4, Math.PI, '#FFFFFF');
 
     // trophy room: three plinths under warm light, an orange feature wall
@@ -323,7 +303,7 @@
       desk(work, dx, -3, 2.6, 1.2);
       monitor(work, dx, -3.3, i === 0 ? '../assets/covers/clickpixel.svg' : '../assets/covers/fizar.svg');
       chair(work, dx, -1.95, Math.PI, i === 0 ? COL.orange : COL.ink);
-      person(work, dx, -2, Math.PI, { seated: true, types: true, shirt: i === 0 ? '#F2C14E' : '#5FB3B3' });
+      person(work, dx, -2, Math.PI, { seated: true, types: true });
       var s = board([x.org], 2, .42, { bg: i === 0 ? COL.orange : COL.ink, sizes: [52] }); s.position.set(dx, 2.05, -4.36); work.add(s);
     });
     plant(work, 0, -3.5, .9);
@@ -403,7 +383,7 @@
     var topRing = new THREE.Mesh(new THREE.RingGeometry(1.6, 2.2, 48, 1, -Math.PI * .85, Math.PI * .7), mat(COL.orange, { side: THREE.DoubleSide }));
     topRing.rotation.x = -Math.PI / 2; topRing.position.y = 1.07; topRing.castShadow = true; cG.add(topRing);
     var talk = board(['Let’s talk'], 2.6, .7, { sizes: [100] }); talk.position.set(0, 2.85, -4.3); contact.add(talk);
-    person(contact, 0, -2.6, 0, { shirt: '#4C6FFF', wave: true });
+    person(contact, 0, -2.6, 0, { me: true, wave: true });
     person(contact, 2.4, .8, Math.PI * 1.2); plant(contact, -3.6, -3.6, 1.1);
 
     // focus marker: an orange floor outline under the visited room
@@ -413,9 +393,9 @@
     /* ---------------------------------------------- per-frame life */
     function animate(t, reduce) {
       if (reduce) return;
-      people.forEach(function (p) { if (!p.userData.seated) p.userData.body.position.y = 1.02 + Math.abs(Math.sin(t * 1.8 + p.userData.bob)) * .025; });
+      people.forEach(function (p) { if (!p.userData.seated) p.userData.body.position.y = p.userData.bodyY + Math.abs(Math.sin(t * 1.8 + p.userData.bob)) * .008; });
       spinners.forEach(function (s, i) { s.rotation.y = t * .8 + i; });
-      wavers.forEach(function (w) { var a = w.userData.armR; a.rotation.z = -2.6 + Math.sin(t * 6) * .35; a.position.set(.42, 1.42, 0); });
+      wavers.forEach(function (w) { var a = w.userData.armR; a.rotation.z = 2.75 + Math.sin(t * 6) * .25; });
       cars.forEach(function (c, i) {
         var a = (-Math.PI * .15) + ((t * .05 + i * .27) % 1) * Math.PI * .8, r = i % 2 ? 25.5 : 28.4;
         c.position.set(-4 + Math.cos(a) * r, .06, -4 - Math.sin(a) * r); c.rotation.y = a + (i % 2 ? 0 : Math.PI);
