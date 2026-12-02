@@ -207,6 +207,14 @@ window.DESIGN = {
        "thumb": "assets/design/posters/covid-19-prevention-t.webp",
        "w": 4000,
        "h": 3000
+      },
+      {
+       "title": "Burger Kampung",
+       "caption": "",
+       "src": "assets/design/posters/burger-kampung.webp",
+       "thumb": "assets/design/posters/burger-kampung-t.webp",
+       "w": 4000,
+       "h": 3000
       }
      ]
     }
@@ -284,14 +292,6 @@ window.DESIGN = {
        "thumb": "assets/design/banners/burger-kampung-t.webp",
        "w": 4000,
        "h": 3000
-      },
-      {
-       "title": "Burger Kampung poster",
-       "caption": "",
-       "src": "assets/design/banners/burger-kampung-poster.webp",
-       "thumb": "assets/design/banners/burger-kampung-poster-t.webp",
-       "w": 1600,
-       "h": 2000
       },
       {
        "title": "Santan Segar",
@@ -391,6 +391,22 @@ window.DESIGN = {
      "title": "",
      "about": "",
      "items": [
+      {
+       "title": "1 Hari 1 Hadis",
+       "caption": "",
+       "src": "assets/design/academic-posters/1-hari-1-hadis.webp",
+       "thumb": "assets/design/academic-posters/1-hari-1-hadis-t.webp",
+       "w": 4000,
+       "h": 3000
+      },
+      {
+       "title": "Nadi Sirah",
+       "caption": "",
+       "src": "assets/design/academic-posters/nadi-sirah.webp",
+       "thumb": "assets/design/academic-posters/nadi-sirah-t.webp",
+       "w": 4000,
+       "h": 3000
+      },
       {
        "title": "1 Hari 1 Hadis (HITSxIUIC)",
        "caption": "",
