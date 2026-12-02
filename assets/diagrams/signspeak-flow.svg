@@ -28,7 +28,7 @@
     <g transform="translate(840 158)">
       <rect width="320" height="84" rx="10" fill="#fff" stroke="#c3ccd9" stroke-width="2"/>
       <text x="20" y="34" font-size="20" font-weight="600" fill="#151a22">Auth gate</text>
-      <text x="20" y="62" font-size="16" fill="#495464">Firebase · learner / DHH / admin</text>
+      <text x="20" y="62" font-size="16" fill="#495464">Supabase · learner / DHH / admin</text>
     </g>
     <path d="M1160 200 H1240" stroke="#b4530d" stroke-width="3" marker-end="url(#ah)"/>
     <g transform="translate(1250 158)">

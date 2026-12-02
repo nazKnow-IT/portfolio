@@ -56,7 +56,7 @@
       categories: ['academic', 'mobile', 'ai', 'data'],
       featured: true,
       cover: 'assets/projects/signspeak-cover.jpg',
-      tech: ['flutter', 'python', 'fastapi', 'rest-api', 'opencv', 'mediapipe', 'tensorflow', 'cnn', 'lstm', 'yolo', 'firebase', 'camera-capture', 'tts', 'mobile-ux', 'model-eval', 'dataset-pipeline'],
+      tech: ['flutter', 'python', 'fastapi', 'rest-api', 'opencv', 'mediapipe', 'tensorflow', 'cnn', 'lstm', 'supabase', 'camera-capture', 'tts', 'mobile-ux', 'model-eval', 'dataset-pipeline'],
       summary: 'A Flutter application that reads Malaysian Sign Language from the camera and '
         + 'translates both ways, backed by a Python FastAPI service running MediaPipe '
         + 'landmark extraction and CNN/BiLSTM classifiers.',
@@ -68,7 +68,7 @@
         'Architecturally it is three layers: a Flutter client that owns camera preview, '
           + 'landmark overlay and role-based navigation; a FastAPI service that turns frames '
           + 'into features and predictions; and trained model files that can be swapped '
-          + 'without touching client code. Firebase handles accounts and history.'
+          + 'without touching client code. Supabase handles accounts and saved data.'
       ],
       problem: 'Malaysian Sign Language is not widely understood by hearing people, and the '
         + 'tools that do exist either work on a fixed vocabulary of static handshapes or '
@@ -135,10 +135,6 @@
         {
           problem: 'Dynamic signs need temporal context, but a phone cannot stream every frame to a server at 30fps on a campus network.',
           solution: 'The client sends a short window of frames and the service aggregates over the sequence; a 5-frame averaging path exists as a fast fallback while the full sequence model is being improved.'
-        },
-        {
-          problem: 'The hybrid detector was blocked on weights that do not exist yet.',
-          solution: 'Wrote the YOLO landmark hook against a defined contract: if the weights file is present the API returns landmarks, if not the client shows a guide overlay. Nothing crashes and the gap is visible instead of hidden.'
         }
       ],
       results: {
@@ -150,8 +146,7 @@
         ],
         outcomes: [
           'A working end-to-end path from phone camera to translated sign, with the model behind a stable API',
-          'A reusable normalised landmark dataset and training scripts that can be re-run from scratch',
-          'Honest scope: the full YOLO → CNN → LSTM hybrid is designed and partially built, not finished'
+          'A reusable normalised landmark dataset and training scripts that can be re-run from scratch'
         ]
       },
       learnings: [
@@ -565,9 +560,9 @@
         ]
       },
       gallery: [
-        { src: 'assets/projects/dapurkita-1.jpg', alt: 'DapurKita home screen on desktop: five items needing attention, with expiry and low-stock labels, and a recipe suggestion', caption: 'Home: what needs attention today (sample pantry)', kind: 'screenshot' },
-        { src: 'assets/projects/dapurkita-dapur.jpg', alt: 'DapurKita pantry page with twelve items filtered by fridge, freezer and cupboard', caption: 'Dapur: the whole pantry by location', kind: 'screenshot' },
-        { src: 'assets/projects/dapurkita-masak.jpg', alt: 'DapurKita recipe page checking Ayam Tiram Thai ingredients against the pantry', caption: 'Masak: a credited chef recipe checked against the pantry', kind: 'screenshot' },
+        { src: 'assets/projects/dapurkita-1.jpg', alt: 'DapurKita home screen on desktop: a recipe suggestion that uses coconut milk about to expire, the shopping list and five items needing attention', caption: 'Home: what to cook and what needs attention today (sample pantry)', kind: 'screenshot' },
+        { src: 'assets/projects/dapurkita-dapur.jpg', alt: 'DapurKita pantry page with twelve items on fridge, freezer and cupboard shelves, each with a level bar', caption: 'Dapur: the whole pantry by location', kind: 'screenshot' },
+        { src: 'assets/projects/dapurkita-masak.jpg', alt: 'DapurKita recipe page with chef recipes, estimated cost and how many ingredients are already at home', caption: 'Masak: credited chef recipes checked against the pantry', kind: 'screenshot' },
         { src: 'assets/projects/dapurkita-phone.jpg', alt: 'DapurKita home screen on a phone with the bottom navigation bar', caption: 'The same home screen on a phone', kind: 'screenshot' }
       ],
       challenges: [
@@ -591,16 +586,16 @@
           { k: 'Shopper login', v: 'none' }
         ],
         outcomes: [
-          'Pantry, shopping list, shopper link and recipe matching are working in development',
-          'Next: connect Supabase and deploy it for the family to use daily'
+          'Pantry, shopping list, shopper link and recipe matching are working',
+          'Live on the web: every visitor gets a separate kitchen and can load sample data to try it'
         ]
       },
       learnings: [
         'Designing for two roles — the one who plans and the one who shops — shaped every screen',
         'AI is most useful here as a fast first draft that a person checks'
       ],
-      links: { repo: '', demo: '' },
-      verify: 'In progress. Add the GitHub link and the live link once it is pushed and deployed.'
+      links: { repo: '', demo: 'https://dapurkita-ruddy.vercel.app' },
+      verify: 'In progress. Add the GitHub link once it is pushed.'
     }
   ];
 

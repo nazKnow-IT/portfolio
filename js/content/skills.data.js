@@ -67,7 +67,6 @@
     { id: 'tensorflow', name: 'TensorFlow / Keras', cat: 'ai', blurb: 'Model definition, training loops and .keras export for the Python backend.', source: 'academic' },
     { id: 'cnn', name: 'CNN classifiers', cat: 'ai', blurb: 'MobileNetV3-style spatial classifiers for single-frame alphabet and phrase signs.', source: 'academic' },
     { id: 'lstm', name: 'LSTM / BiLSTM', cat: 'ai', blurb: 'Conv1D + BiLSTM sequence model over 30-frame windows for dynamic signs.', source: 'academic' },
-    { id: 'yolo', name: 'YOLO (in progress)', cat: 'ai', blurb: 'Landmark-detection hook built and wired; still waiting on trained weights before it activates.', source: 'self-taught' },
     { id: 'model-eval', name: 'Training & evaluation', cat: 'ai', blurb: 'Dataset splits, normalisation, retraining runs and testing on unseen sequences.', source: 'academic' },
     { id: 'teachable-machine', name: 'Teachable Machine', cat: 'ai', blurb: 'Converted Keras image models used as a fast baseline for static signs.', source: 'self-taught' },
 
@@ -82,8 +81,8 @@
 
     /* --------------------------------------------------- databases & cloud backends */
     { id: 'mysql', name: 'MySQL', cat: 'db', blurb: 'Normalised schema for stock, suppliers, roles and sales in the POS system.', source: 'academic' },
-    { id: 'firebase', name: 'Firebase', cat: 'db', blurb: 'Authentication and Firestore document storage behind the SignSpeak app.', source: 'academic' },
-    { id: 'supabase', name: 'Supabase', cat: 'db', blurb: 'Hosted Postgres plus auth for project backends.', source: 'self-taught' },
+    { id: 'firebase', name: 'Firebase', cat: 'db', blurb: 'Authentication and Firestore document storage in the first version of SignSpeak.', source: 'academic' },
+    { id: 'supabase', name: 'Supabase', cat: 'db', blurb: 'Hosted Postgres and accounts behind SignSpeak, and the Postgres backend for DapurKita.', source: 'self-taught' },
 
     /* -------------------------------------------- development tools & frameworks */
     { id: 'fastapi', name: 'FastAPI', cat: 'tools', blurb: 'The Python inference service: /health, /translate-frame and /translate-sequence.', source: 'academic' },
