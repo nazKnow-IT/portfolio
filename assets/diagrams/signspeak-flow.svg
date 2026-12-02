@@ -66,13 +66,13 @@
     <text x="20" y="34" font-size="20" font-weight="600" fill="#151a22">Classifier</text>
     <text x="20" y="62" font-size="16" fill="#495464">Transformer (117 words) · MLP</text>
   </g>
-  <text x="1250" y="466" font-size="16" fill="#8a3d05">swap point — model chosen by the request’s mode parameter</text>
+  <text x="1540" y="466" text-anchor="end" font-size="16" fill="#8a3d05">swap point — model chosen by the request’s mode parameter</text>
 
-  <path d="M200 432 V492" stroke="#405473" stroke-width="3" marker-end="url(#ah)"/>
-  <g transform="translate(60 530)">
-    <rect width="300" height="84" rx="10" fill="#f4f7fb" stroke="#c3ccd9" stroke-width="2"/>
-    <text x="20" y="34" font-size="20" font-weight="600" fill="#151a22">Legacy paths</text>
-    <text x="20" y="62" font-size="16" fill="#495464">older LSTM, used only as fallback</text>
+  <path d="M1395 478 V525" stroke="#405473" stroke-width="3" marker-end="url(#ah)"/>
+  <g transform="translate(1250 530)">
+    <rect width="290" height="84" rx="10" fill="#f4f7fb" stroke="#c3ccd9" stroke-width="2"/>
+    <text x="20" y="34" font-size="20" font-weight="600" fill="#151a22">Fallback</text>
+    <text x="20" y="62" font-size="16" fill="#495464">older LSTM, if files are missing</text>
   </g>
 
   <!-- output band -->
