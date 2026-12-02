@@ -56,10 +56,10 @@
       categories: ['academic', 'mobile', 'ai', 'data'],
       featured: true,
       cover: 'assets/projects/signspeak-cover.jpg',
-      tech: ['flutter', 'python', 'fastapi', 'rest-api', 'opencv', 'mediapipe', 'tensorflow', 'cnn', 'lstm', 'supabase', 'camera-capture', 'tts', 'mobile-ux', 'model-eval', 'dataset-pipeline'],
+      tech: ['flutter', 'python', 'fastapi', 'rest-api', 'opencv', 'mediapipe', 'tensorflow', 'transformer', 'cnn', 'lstm', 'supabase', 'camera-capture', 'tts', 'mobile-ux', 'model-eval', 'dataset-pipeline'],
       summary: 'A Flutter application that reads Malaysian Sign Language from the camera and '
         + 'translates both ways, backed by a Python FastAPI service running MediaPipe '
-        + 'landmark extraction and CNN/BiLSTM classifiers.',
+        + 'landmark extraction and a Transformer model for 117 words.',
       overview: [
         'SignSpeak exists to shorten the gap between Deaf and hard-of-hearing users and the '
           + 'people around them. A user points the camera at their hands, the service returns '
@@ -83,7 +83,7 @@
         'Separate learner, Deaf/hard-of-hearing and administrator roles with their own surfaces'
       ],
       features: [
-        'Live translate screen streaming camera frames to /translate-sequence and drawing returned landmarks over the preview',
+        'Translate screen with two modes: words, recorded as a short video, and letters and numbers, read live',
         'Guided learn screens with a BIM library, saved phrases and personal history',
         'Practice module scoring each attempt and showing which signs need repetition',
         'Text-to-speech output so a recognised sign can be heard, not just read',
@@ -98,6 +98,7 @@
           'Baseline with a static image classifier to prove the capture path end to end',
           'Move to landmark features so recognition stops depending on lighting and background',
           'Train sequence models on normalised features and test on unseen samples',
+          'Compare 11 word models on the same split, three runs each, then pick one',
           'Replace the model behind the same API contract; the client keeps working unchanged'
         ]
       },
@@ -105,14 +106,14 @@
         caption: 'Camera frames travel to a FastAPI service; the response carries the predicted sign, its confidence and the landmark points to draw.',
         diagram: 'assets/diagrams/signspeak-flow.svg',
         flow: [
-          'Flutter camera preview captures frames',
-          'Frames POST to /translate-sequence (multipart)',
+          'Flutter camera records a short video for words, or reads single frames for letters and numbers',
+          'Word videos POST to /translate-video; letter frames POST to /translate-frame',
           'OpenCV decodes and prepares each frame',
           'MediaPipe Holistic extracts 1,662 keypoints per frame',
           'Shoulder-midpoint normalisation makes features position and scale invariant',
-          'Conv1D + BiLSTM (or MobileNetV3 CNN for single frames) classifies across 117 BIM classes',
-          'JSON response: sign word, confidence, landmark points',
-          'Client overlays the skeleton and optionally speaks the word'
+          'A Transformer reads 30 frames of pose and hand points and picks from 117 BIM words; a small MLP reads letters and numbers',
+          'JSON response: the recognised signs with their confidence',
+          'Client shows the result and optionally speaks it'
         ]
       },
       video: { src: 'assets/projects/signspeak-highlight.mp4', poster: 'assets/projects/signspeak-poster.jpg', caption: 'SignSpeak highlight, 1 min 42 s, narrated in Bahasa Melayu' },
@@ -134,7 +135,11 @@
         },
         {
           problem: 'Dynamic signs need temporal context, but a phone cannot stream every frame to a server at 30fps on a campus network.',
-          solution: 'The client sends a short window of frames and the service aggregates over the sequence; a 5-frame averaging path exists as a fast fallback while the full sequence model is being improved.'
+          solution: 'For words, the app records a short video and sends it once. The service reads it at 15 frames a second and returns one result per sign.'
+        },
+        {
+          problem: 'The first word model, a Conv1D and recurrent network using every landmark, scored 73.2% on clips it had never seen.',
+          solution: 'Compared 11 word models on the same split. Dropping the 1,404 face values helped every one. The chosen Transformer uses pose and hands only and scored 95.5% on held-out clips (average of three runs).'
         }
       ],
       results: {
@@ -146,10 +151,12 @@
         ],
         outcomes: [
           'A working end-to-end path from phone camera to translated sign, with the model behind a stable API',
+          'Word accuracy on held-out dataset clips rose from 73.2% to 95.5%. Real-world video is still much harder and is the current focus',
           'A reusable normalised landmark dataset and training scripts that can be re-run from scratch'
         ]
       },
       learnings: [
+        'A high score on held-out clips is not a high score on new people: signers outside the dataset are the real test',
         'Feature choice matters more than model size — moving to normalised landmarks fixed what more epochs could not',
         'A prototype that averages frame probabilities is useful, but it is not sequence learning, and pretending otherwise would have wasted the next two iterations',
         'Designing the API contract first let the client and the model evolve independently'

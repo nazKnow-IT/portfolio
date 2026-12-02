@@ -65,8 +65,9 @@
     { id: 'opencv', name: 'OpenCV', cat: 'ai', blurb: 'Frame decoding, resizing and hand-region preparation before inference.', source: 'academic' },
     { id: 'mediapipe', name: 'MediaPipe', cat: 'ai', blurb: 'Hands and Holistic landmark extraction — 1,662 keypoints per frame for the dataset.', source: 'academic' },
     { id: 'tensorflow', name: 'TensorFlow / Keras', cat: 'ai', blurb: 'Model definition, training loops and .keras export for the Python backend.', source: 'academic' },
-    { id: 'cnn', name: 'CNN classifiers', cat: 'ai', blurb: 'MobileNetV3-style spatial classifiers for single-frame alphabet and phrase signs.', source: 'academic' },
-    { id: 'lstm', name: 'LSTM / BiLSTM', cat: 'ai', blurb: 'Conv1D + BiLSTM sequence model over 30-frame windows for dynamic signs.', source: 'academic' },
+    { id: 'transformer', name: 'Transformer models', cat: 'ai', blurb: 'The SignSpeak word model: pose and hand points over 30 frames, 117 words, exported to TFLite.', source: 'academic' },
+    { id: 'cnn', name: 'CNN classifiers', cat: 'ai', blurb: 'Image classifiers in early SignSpeak versions, and the 1D-CNN that came second in the model comparison.', source: 'academic' },
+    { id: 'lstm', name: 'LSTM / BiLSTM', cat: 'ai', blurb: 'The earlier SignSpeak sequence model over 30-frame windows, now the fallback.', source: 'academic' },
     { id: 'model-eval', name: 'Training & evaluation', cat: 'ai', blurb: 'Dataset splits, normalisation, retraining runs and testing on unseen sequences.', source: 'academic' },
     { id: 'teachable-machine', name: 'Teachable Machine', cat: 'ai', blurb: 'Converted Keras image models used as a fast baseline for static signs.', source: 'self-taught' },
 

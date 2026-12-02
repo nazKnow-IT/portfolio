@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 820" width="1600" height="820" role="img"
-     font-family="Segoe UI, Helvetica, Arial, sans-serif" aria-label="SignSpeak architecture: Flutter camera frames go over HTTP to a FastAPI service that extracts MediaPipe landmarks, normalises them, classifies them with a CNN or BiLSTM, and returns the sign, confidence and landmark points to the client.">
+     font-family="Segoe UI, Helvetica, Arial, sans-serif" aria-label="SignSpeak architecture: Flutter camera frames go over HTTP to a FastAPI service that extracts MediaPipe landmarks, normalises them, classifies words with a Transformer and letters and numbers with an MLP, and returns the signs and their confidence to the client.">
   <defs>
     <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
       <path d="M0 0 L10 5 L0 10 z" fill="#b4530d"/>
@@ -16,13 +16,13 @@
     <g transform="translate(60 158)">
       <rect width="300" height="84" rx="10" fill="#fff" stroke="#c3ccd9" stroke-width="2"/>
       <text x="20" y="34" font-size="20" font-weight="600" fill="#151a22">Camera preview</text>
-      <text x="20" y="62" font-size="16" fill="#495464">frames captured on device</text>
+      <text x="20" y="62" font-size="16" fill="#495464">video for words, frames for letters</text>
     </g>
     <path d="M360 200 H440" stroke="#b4530d" stroke-width="3" marker-end="url(#ah)"/>
     <g transform="translate(450 158)">
       <rect width="300" height="84" rx="10" fill="#fff" stroke="#c3ccd9" stroke-width="2"/>
-      <text x="20" y="34" font-size="20" font-weight="600" fill="#151a22">Frame batching</text>
-      <text x="20" y="62" font-size="16" fill="#495464">multipart POST, 5–30 frames</text>
+      <text x="20" y="34" font-size="20" font-weight="600" fill="#151a22">Upload</text>
+      <text x="20" y="62" font-size="16" fill="#495464">multipart POST, video or frame</text>
     </g>
     <path d="M750 200 H830" stroke="#b4530d" stroke-width="3" marker-end="url(#ah)"/>
     <g transform="translate(840 158)">
@@ -34,7 +34,7 @@
     <g transform="translate(1250 158)">
       <rect width="290" height="84" rx="10" fill="#2b3a52" stroke="#2b3a52" stroke-width="2"/>
       <text x="20" y="34" font-size="20" font-weight="600" fill="#fff">HTTP boundary</text>
-      <text x="20" y="62" font-size="16" fill="#a9bccc">/translate-sequence · /translate-frame</text>
+      <text x="20" y="62" font-size="16" fill="#a9bccc">/translate-video · /translate-frame</text>
     </g>
   </g>
 
@@ -64,7 +64,7 @@
   <g transform="translate(1250 348)">
     <rect width="290" height="84" rx="10" fill="#fff" stroke="#b4530d" stroke-width="3"/>
     <text x="20" y="34" font-size="20" font-weight="600" fill="#151a22">Classifier</text>
-    <text x="20" y="62" font-size="16" fill="#495464">Conv1D+BiLSTM · MobileNetV3</text>
+    <text x="20" y="62" font-size="16" fill="#495464">Transformer (117 words) · MLP</text>
   </g>
   <text x="1250" y="466" font-size="16" fill="#8a3d05">swap point — model chosen by the request’s mode parameter</text>
 
@@ -72,7 +72,7 @@
   <g transform="translate(60 530)">
     <rect width="300" height="84" rx="10" fill="#f4f7fb" stroke="#c3ccd9" stroke-width="2"/>
     <text x="20" y="34" font-size="20" font-weight="600" fill="#151a22">Legacy paths</text>
-    <text x="20" y="62" font-size="16" fill="#495464">Teachable Machine · 6-class model</text>
+    <text x="20" y="62" font-size="16" fill="#495464">older LSTM, used only as fallback</text>
   </g>
 
   <!-- output band -->
@@ -81,13 +81,13 @@
   <g transform="translate(60 686)">
     <rect width="360" height="76" rx="10" fill="#fff" stroke="#c3ccd9" stroke-width="2"/>
     <text x="20" y="30" font-size="19" font-weight="600" fill="#151a22">JSON result</text>
-    <text x="20" y="56" font-size="16" fill="#495464">sign word · confidence · landmarks</text>
+    <text x="20" y="56" font-size="16" fill="#495464">signs found · confidence</text>
   </g>
   <path d="M420 724 H500" stroke="#b4530d" stroke-width="3" marker-end="url(#ah)"/>
   <g transform="translate(510 686)">
     <rect width="330" height="76" rx="10" fill="#fff" stroke="#c3ccd9" stroke-width="2"/>
-    <text x="20" y="30" font-size="19" font-weight="600" fill="#151a22">Skeleton overlay</text>
-    <text x="20" y="56" font-size="16" fill="#495464">drawn on the live preview</text>
+    <text x="20" y="30" font-size="19" font-weight="600" fill="#151a22">Result on screen</text>
+    <text x="20" y="56" font-size="16" fill="#495464">words join into a sentence</text>
   </g>
   <path d="M840 724 H920" stroke="#b4530d" stroke-width="3" marker-end="url(#ah)"/>
   <g transform="translate(930 686)">
@@ -99,6 +99,6 @@
   <g transform="translate(1310 686)">
     <rect width="230" height="76" rx="10" fill="#fff" stroke="#c3ccd9" stroke-width="2"/>
     <text x="20" y="30" font-size="19" font-weight="600" fill="#151a22">History</text>
-    <text x="20" y="56" font-size="16" fill="#495464">Firestore record</text>
+    <text x="20" y="56" font-size="16" fill="#495464">Supabase record</text>
   </g>
 </svg>
