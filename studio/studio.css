@@ -96,7 +96,7 @@ main{position:relative;z-index:2}
 .work-big img{max-width:100%;max-height:calc(100vh - 130px);max-height:calc(100dvh - 130px);border-radius:14px;display:block;box-shadow:0 40px 100px rgba(0,0,0,.4)}
 .work-big figcaption{color:#fff;font-weight:600}
 
-@media (max-width:900px){ .rooms{display:none} .top{justify-content:space-between} }
+@media (max-width:1180px){ .rooms{display:none} .top{justify-content:space-between} }
 @media (max-width:760px){
   .stop{align-items:flex-end;padding:0 12px 24px;min-height:125vh}
   .stop:first-child{min-height:100vh}
@@ -106,14 +106,27 @@ main{position:relative;z-index:2}
   .stats dd{font-size:21px}.stats dt{font-size:11px}
   .skillcats{max-height:38vh}
 }
-@media (prefers-reduced-motion:reduce){ html{scroll-behavior:auto} .panel{transition:none} }
+/* panel lines arrive one after another */
+.panel>*{transition:opacity .55s cubic-bezier(.23,1,.32,1),transform .55s cubic-bezier(.23,1,.32,1)}
+.stop:not(.on) .panel>*{opacity:0;transform:translateY(16px)}
+.stop.on .panel>:nth-child(2){transition-delay:.07s}.stop.on .panel>:nth-child(3){transition-delay:.14s}
+.stop.on .panel>:nth-child(4){transition-delay:.21s}.stop.on .panel>:nth-child(n+5){transition-delay:.28s}
+.btn,.cv{transition:transform .16s cubic-bezier(.23,1,.32,1)}
+.btn:active,.cv:active{transform:scale(.97)}
+.modal:not([hidden]) .work-big{animation:workIn .28s cubic-bezier(.23,1,.32,1)}
+@keyframes workIn{from{opacity:0;transform:scale(.95)}}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto} .panel,.panel>*,.btn,.cv{transition:none}
+  .stop:not(.on) .panel>*{opacity:1;transform:none}
+  .modal:not([hidden]) .work-big{animation:none}
+}
 
 /* version switch (3D Studio / Classic) */
 .switch{position:fixed;right:18px;bottom:18px;z-index:30;display:flex;gap:4px;padding:5px;border-radius:999px;background:rgba(34,38,45,.88);backdrop-filter:blur(8px);box-shadow:0 10px 30px rgba(0,0,0,.18)}
 .switch a{font:600 13px var(--font);color:#E9E4DD;text-decoration:none;padding:8px 14px;border-radius:999px}
 .switch a[aria-current="page"]{background:var(--cobalt);color:#fff}
 .top .alt{font-size:14px;font-weight:600;text-decoration:none;color:var(--slate)}
-@media (max-width:900px){ .top .alt{margin-left:auto} }
+@media (max-width:1180px){ .top .alt{margin-left:auto} }
 /* phones: one tidy row with a soft backdrop, so room signs never collide with it;
    the classic-version link moves to Mini Mirza in the corner */
 @media (max-width:760px){

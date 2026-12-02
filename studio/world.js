@@ -84,7 +84,7 @@
     }
 
     /* ---------------------------------------------- characters and props */
-    var people = [], spinners = [], wavers = [];
+    var people = [], spinners = [], wavers = [], plants = [], trees = [], signs = [], rooms = {};
     var CAPS = {};
     function capsule(r, len) { var k = r + '|' + len; return CAPS[k] || (CAPS[k] = new THREE.CapsuleGeometry(r, len, 6, 12)); }
     var HEAD = new THREE.SphereGeometry(.25, 24, 18), HAIR = new THREE.SphereGeometry(.265, 24, 12, 0, Math.PI * 2, 0, Math.PI * .5);
@@ -93,24 +93,27 @@
       o = o || {}; n++;
       var g = new THREE.Group(); g.position.set(x, 0, z); g.rotation.y = rotY || 0;
       var shirt = o.shirt || SHIRTS[n % SHIRTS.length], skin = o.skin || SKIN[n % SKIN.length], pants = o.pants || '#3A4150';
+      var legL, legR;
       if (o.seated) {
         mesh(capsule(.1, .42), pants, -.13, .58, .25, g).rotation.x = Math.PI / 2;
         mesh(capsule(.1, .42), pants, .13, .58, .25, g).rotation.x = Math.PI / 2;
         mesh(capsule(.09, .3), pants, -.13, .3, .5, g); mesh(capsule(.09, .3), pants, .13, .3, .5, g);
       } else {
-        mesh(capsule(.1, .5), pants, -.13, .36, 0, g); mesh(capsule(.1, .5), pants, .13, .36, 0, g);
+        legL = mesh(capsule(.1, .5), pants, -.13, .36, 0, g); legR = mesh(capsule(.1, .5), pants, .13, .36, 0, g);
       }
       var body = mesh(capsule(.26, .38), shirt, 0, o.seated ? .98 : 1.02, 0, g);
       var armL = mesh(capsule(.08, .42), shirt, -.34, 1.02, 0, g); armL.rotation.z = .12;
       var armR = mesh(capsule(.08, .42), shirt, .34, 1.02, 0, g); armR.rotation.z = -.12;
-      mesh(HEAD, skin, 0, 1.6, 0, g);
-      var hair = mesh(HAIR, o.hair || '#2A2522', 0, 1.62, -.02, g); hair.rotation.x = -.25;
-      if (o.cap) { rbox(.5, .06, .5, COL.ink, 0, 1.9, 0, g, .02); rbox(.28, .12, .28, COL.ink, 0, 1.83, 0, g, .03); }
-      g.userData = { bob: Math.random() * 6, armR: armR, body: body, seated: !!o.seated };
+      var head = new THREE.Group(); head.position.y = 1.6; g.add(head);   // turns on its own (motion.js)
+      mesh(HEAD, skin, 0, 0, 0, head);
+      var hair = mesh(HAIR, o.hair || '#2A2522', 0, .02, -.02, head); hair.rotation.x = -.25;
+      if (o.cap) { rbox(.5, .06, .5, COL.ink, 0, .3, 0, head, .02); rbox(.28, .12, .28, COL.ink, 0, .23, 0, head, .03); }
+      g.userData = { bob: Math.random() * 6, armL: armL, armR: armR, legL: legL, legR: legR, head: head, body: body, seated: !!o.seated, types: !!o.types, waves: !!o.wave };
+      if (o.walk) g.userData.walk = Object.assign({ axis: 'x', dir: 1, speed: .9, rest: 0 }, o.walk);
       parent.add(g); people.push(g); if (o.wave) wavers.push(g); return g;
     }
     function plant(parent, x, z, s) {
-      s = s || 1; var g = new THREE.Group(); g.position.set(x, 0, z); g.scale.setScalar(s); parent.add(g);
+      s = s || 1; var g = new THREE.Group(); g.position.set(x, 0, z); g.scale.setScalar(s); parent.add(g); plants.push(g);
       mesh(new THREE.CylinderGeometry(.28, .22, .5, 20), COL.wall, 0, .25, 0, g);
       [[0, .9, 0, .38], [.18, 1.15, .05, .28], [-.16, 1.12, -.06, .3]].forEach(function (l, i) { mesh(new THREE.SphereGeometry(l[3], 16, 12), i ? COL.leaf : COL.leaf2, l[0], l[1], l[2], g); });
       return g;
@@ -135,7 +138,7 @@
       return g;
     }
     function tree(x, z, s) {
-      var g = new THREE.Group(); g.position.set(x, 0, z); g.scale.setScalar(s || 1); scene.add(g);
+      var g = new THREE.Group(); g.position.set(x, 0, z); g.scale.setScalar(s || 1); scene.add(g); trees.push(g);
       mesh(new THREE.CylinderGeometry(.14, .2, 1.6, 10), COL.woodDark, 0, .8, 0, g);
       [[0, 2.1, 0, 1.05], [.55, 1.75, .2, .7], [-.5, 1.85, -.25, .75], [.05, 2.65, -.1, .7]].forEach(function (l, i) { mesh(new THREE.SphereGeometry(l[3], 20, 14), i % 2 ? COL.leaf : COL.leaf2, l[0], l[1], l[2], g); });
       return g;
@@ -172,6 +175,9 @@
     [[14, 16.5], [-6, 16.5], [16.5, 6]].forEach(function (l) { lamp(l[0], l[1]); });
     bench(scene, -2, 16.4, 0); bench(scene, 16.3, -1, Math.PI / 2);
     person(scene, 12.5, 16.2, -.6); person(scene, -9, 15.8, .8); person(scene, 16, 10, Math.PI * 1.3);
+    // passers-by: along the front of the plaza, and up the walkway to the door
+    person(scene, -4, 15.2, 0, { walk: { from: -11, to: 11, speed: 1.2 } });
+    person(scene, 7, 20, 0, { walk: { axis: 'z', from: 16, to: 29, speed: 1.1 } });
 
     /* ---------------------------------------------- the building */
     var R = 9, H = 3.2, HALF = R * 1.5, FL = .36;
@@ -222,10 +228,12 @@
     /* ---------------------------------------------- rooms */
     var roomGroups = [];
     function room(key, title) {
-      var g = new THREE.Group(); g.position.copy(center(key)); g.position.y = FL + .03; building.add(g); roomGroups.push(g);
+      var g = new THREE.Group(); g.position.copy(center(key)); g.position.y = FL + .03; building.add(g); roomGroups.push(g); rooms[key] = g;
       if (title) {   // hanging orange room sign, like a wayfinding board
-        var b = board([title], 2.3, .62, { sizes: [72] }); b.position.set(-2.6, 3.08, -4.2); g.add(b);
-        rbox(.03, .4, .03, COL.ink, -3.4, 3.55, -4.2, g, .01); rbox(.03, .4, .03, COL.ink, -1.8, 3.55, -4.2, g, .01);
+        // in its own group, pivoting where the rods meet the ceiling, so it can swing
+        var sg = new THREE.Group(); sg.position.set(-2.6, 3.75, -4.2); sg.userData.sign = true; g.add(sg); signs.push({ key: key, g: sg });
+        var b = board([title], 2.3, .62, { sizes: [72] }); b.position.y = -.67; sg.add(b);
+        rbox(.03, .4, .03, COL.ink, -.8, -.2, 0, sg, .01); rbox(.03, .4, .03, COL.ink, .8, -.2, 0, sg, .01);
       }
       return g;
     }
@@ -245,7 +253,7 @@
     picture('../assets/projects/mydompet-1.jpg', 1.4, .86, 0, .48, .025, lidG);
     rbox(.36, .7, .05, COL.ink, 1.15, 1.18, -2.75, deskRoom, .05).rotation.x = -.2;
     chair(deskRoom, -.3, -1.2, Math.PI, COL.orange);
-    person(deskRoom, -.3, -1.25, Math.PI, { seated: true, shirt: '#4C6FFF' });
+    person(deskRoom, -.3, -1.25, Math.PI, { seated: true, types: true, shirt: '#4C6FFF' });
     plant(deskRoom, 3.4, -3.6, 1.2); plant(deskRoom, -3.5, 3, .9);
     rbox(2.4, .06, 1.6, '#E9E0D4', 0, .03, -1, deskRoom, .03);
 
@@ -261,7 +269,7 @@
       picture(s.img, 2.5, 1.55, s.x, 1.78, -4.19, gallery, s.crop);
       rbox(.9, .05, .5, COL.orange, s.x, .03, -3.3, gallery, .02);
     });
-    bench(gallery, 0, -1, 0); person(gallery, -3.4, 2.2, Math.PI * .95); person(gallery, 2.4, .4, Math.PI * 1.1);
+    bench(gallery, 0, -1, 0); person(gallery, -3, -2, Math.PI * .95, { walk: { from: -3.2, to: 3.2, speed: .8, face: Math.PI } }); person(gallery, 2.4, .4, Math.PI * 1.1);
     plant(gallery, 3.8, 3.4);
 
     // education hall
@@ -278,7 +286,7 @@
     var cap = new THREE.Group(); cap.position.set(-1.3, 2.05, -2.8); eduRoom.add(cap);
     rbox(.4, .2, .4, COL.ink, 0, 0, 0, cap, .04); rbox(.8, .05, .8, COL.ink, 0, .12, 0, cap, .02); spinners.push(cap);
     var banner = board(['UTHM', 'Universiti Tun Hussein Onn Malaysia'], 3.1, .95, { sizes: [92, 27] }); banner.position.set(0, 2.25, -4.36); eduRoom.add(banner);
-    person(eduRoom, 3, -1.2, -.6, { cap: true, shirt: COL.ink }); person(eduRoom, -3.2, .6, .4);
+    person(eduRoom, 3, -1.2, -.6, { cap: true, shirt: COL.ink }); person(eduRoom, -3.6, -1, .4, { walk: { axis: 'z', from: -1.2, to: 3, speed: .7 } });
     for (var cr = 0; cr < 2; cr++) for (var cc = 0; cc < 4; cc++) chair(eduRoom, -2.4 + cc * 1.6, .8 + cr * 1.4, Math.PI, '#FFFFFF');
 
     // trophy room: three plinths under warm light, an orange feature wall
@@ -305,7 +313,7 @@
       var f = board([c.issuer.split(/[\s/]/)[0], c.title.replace(/ (Professional )?Certific(ate|ation)/, '')], 1.26, .9, { bg: '#FFFFFF', fg: COL.orange, fg2: '#5C6068', sizes: [48, 21], radius: .02 });
       f.position.set(x, 1.8, -4.23); certs.add(f);
     });
-    bench(certs, 0, -1.4, 0); person(certs, -.6, -1.5, Math.PI, { seated: true }); person(certs, 2.6, -2, Math.PI * .9);
+    bench(certs, 0, -1.4, 0); person(certs, -.6, -1.5, Math.PI, { seated: true }); person(certs, 2.6, -2.6, Math.PI * .9, { walk: { from: 1.6, to: 3.6, speed: .6, face: Math.PI } });
     plant(certs, 3.7, 3.3);
 
     // work area: two workstations
@@ -315,7 +323,7 @@
       desk(work, dx, -3, 2.6, 1.2);
       monitor(work, dx, -3.3, i === 0 ? '../assets/covers/clickpixel.svg' : '../assets/covers/fizar.svg');
       chair(work, dx, -1.95, Math.PI, i === 0 ? COL.orange : COL.ink);
-      person(work, dx, -2, Math.PI, { seated: true, shirt: i === 0 ? '#F2C14E' : '#5FB3B3' });
+      person(work, dx, -2, Math.PI, { seated: true, types: true, shirt: i === 0 ? '#F2C14E' : '#5FB3B3' });
       var s = board([x.org], 2, .42, { bg: i === 0 ? COL.orange : COL.ink, sizes: [52] }); s.position.set(dx, 2.05, -4.36); work.add(s);
     });
     plant(work, 0, -3.5, .9);
@@ -373,7 +381,7 @@
         loader.load('../' + w.it.thumb, function (t) { t.encoding = THREE.sRGBEncoding; t.anisotropy = 8; w.mesh.material.map = t; w.mesh.material.color.set('#FFFFFF'); w.mesh.material.needsUpdate = true; });
       });
     }
-    person(design, 3.9, 1.3, Math.PI * 1.2); person(design, -.2, -3.2, Math.PI * .8);
+    person(design, 3.4, 2.4, Math.PI * 1.2, { walk: { from: -3.2, to: 3.4, speed: .8, face: Math.PI } }); person(design, -.2, -3.2, Math.PI * .8);
     plant(design, -3.8, 3.3);
 
     // contact: a reception counter with an orange top, like a front desk
@@ -408,6 +416,7 @@
     }
 
     return { renderer: renderer, scene: scene, cam: cam, R: R, center: center, SCREENS: SCREENS, shell: shell, shellMats: shellMats,
-      walls: walls, roomGroups: roomGroups, focusRing: focusRing, animate: animate, works: works, loadWorks: loadWorks };
+      walls: walls, roomGroups: roomGroups, focusRing: focusRing, animate: animate, works: works, loadWorks: loadWorks,
+      rooms: rooms, people: people, plants: plants, trees: trees, signs: signs, lid: lidG, hover: null };
   };
 })();

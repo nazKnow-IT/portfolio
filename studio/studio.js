@@ -131,7 +131,11 @@
     var i = b ? +b.getAttribute('data-work') : workAt(e);
     if (i != null) openWork(i);
   });
-  document.addEventListener('mousemove', function (e) { document.body.style.cursor = workAt(e) != null ? 'zoom-in' : ''; });
+  document.addEventListener('mousemove', function (e) {
+    var i = workAt(e);
+    W.hover = i != null ? W.works[i] : null;
+    document.body.style.cursor = i != null ? 'zoom-in' : '';
+  });
   // contact form: same FormSubmit endpoint as the current site
   var CF = SITE.contactForm || {};
   $('#contactForm').addEventListener('submit', function (e) {
@@ -190,7 +194,13 @@
     return centres.length - 1;
   }
 
-  var cur = { pos: new THREE.Vector3(31, 25, 41), look: new THREE.Vector3() }, tgtPos = new THREE.Vector3(), tgtLook = new THREE.Vector3();
+  // everything that moves by itself; none of it for reduced motion
+  var M = reduce ? null : window.StudioMotion(W), lastT = 0;
+  // desktop: the view leans a little towards the pointer
+  var lean = { x: 0, y: 0, tx: 0, ty: 0 };
+  if (!reduce && matchMedia('(hover:hover) and (pointer:fine)').matches) addEventListener('mousemove', function (e) { lean.tx = e.clientX / innerWidth - .5; lean.ty = e.clientY / innerHeight - .5; });
+  // the first view swoops in from higher up
+  var cur = { pos: reduce ? new THREE.Vector3(31, 25, 41) : new THREE.Vector3(58, 60, 34), look: new THREE.Vector3() }, tgtPos = new THREE.Vector3(), tgtLook = new THREE.Vector3();
   var active = -1;
   var designStop = STOPS.map(function (s) { return s.key; }).indexOf('design');
   function resize() {
@@ -209,7 +219,8 @@
     cur.pos.lerp(tgtPos, k); cur.look.lerp(tgtLook, k);
     // a slow drift outside so the first view is alive before anyone scrolls
     var drift = reduce ? 0 : Math.max(0, 1 - f) * Math.sin(t * .25) * 2;
-    cam.position.set(cur.pos.x + drift, cur.pos.y, cur.pos.z - drift * .5); cam.lookAt(cur.look);
+    lean.x += (lean.tx - lean.x) * .05; lean.y += (lean.ty - lean.y) * .05;
+    cam.position.set(cur.pos.x + drift + lean.x * 1.1, cur.pos.y - lean.y * .8, cur.pos.z - drift * .5 - lean.x * .5); cam.lookAt(cur.look);
 
     // the roof and street walls lift away on the way in
     var open = clamp(f, 0, 1);
@@ -234,6 +245,8 @@
     focusRing.material.opacity += ((stopNow.key === 'outside' || stopNow.focus != null ? 0 : .55) - focusRing.material.opacity) * .1;
 
     W.animate(t, reduce);
+    if (M) M.update(t, t - lastT, stopNow.key);
+    lastT = t;
 
     var nowIdx = Math.round(f);
     if (nowIdx !== active) {
