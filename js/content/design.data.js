@@ -223,6 +223,22 @@ window.DESIGN = {
        "thumb": "assets/design/posters/kasih-nurul-tailor-t.webp",
        "w": 4000,
        "h": 3000
+      },
+      {
+       "title": "Cruncheezy Crisps",
+       "caption": "",
+       "src": "assets/design/posters/cruncheezy-crisps.webp",
+       "thumb": "assets/design/posters/cruncheezy-crisps-t.webp",
+       "w": 4000,
+       "h": 3000
+      },
+      {
+       "title": "Cruncheezy Nachos Cheese",
+       "caption": "",
+       "src": "assets/design/posters/cruncheezy-nachos-cheese.webp",
+       "thumb": "assets/design/posters/cruncheezy-nachos-cheese-t.webp",
+       "w": 4000,
+       "h": 3000
       }
      ]
     }
@@ -416,6 +432,14 @@ window.DESIGN = {
        "h": 3000
       },
       {
+       "title": "Unsold Housing in Malaysia",
+       "caption": "",
+       "src": "assets/design/academic-posters/unsold-housing-in-malaysia.webp",
+       "thumb": "assets/design/academic-posters/unsold-housing-in-malaysia-t.webp",
+       "w": 4000,
+       "h": 3000
+      },
+      {
        "title": "1 Hari 1 Hadis (HITSxIUIC)",
        "caption": "",
        "src": "assets/design/academic-posters/1-hari-1-hadis-hitsxiuic.webp",
@@ -430,6 +454,14 @@ window.DESIGN = {
        "thumb": "assets/design/academic-posters/nadi-sirah-isrw-2026-t.webp",
        "w": 763,
        "h": 1080
+      },
+      {
+       "title": "Unsold Housing in Malaysia (Power BI)",
+       "caption": "",
+       "src": "assets/design/academic-posters/unsold-housing-in-malaysia-power-bi.webp",
+       "thumb": "assets/design/academic-posters/unsold-housing-in-malaysia-power-bi-t.webp",
+       "w": 1587,
+       "h": 2244
       }
      ]
     }

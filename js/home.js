@@ -19,7 +19,7 @@
   var ACCENT = { 'signspeak': '#5CE1E6', 'coop-pos': '#FFB547', 'teampilot': '#FF4F2E', 'dapurkita': '#F5B800' };
   var SHORT = { 'coop-pos': 'Coop POS' };
   // honest notes for projects whose picture is not a real screenshot
-  var IMAGE_NOTE = { 'signspeak': 'The live app opens on a login screen. Watch the demo to see inside.', 'dapurkita': 'Still being built. In the live demo, tap “Cuba dengan data contoh” to load the sample pantry shown here.', 'coop-pos': 'The picture and live demo are my 2026 rebuild in Next.js, with sample data. The text describes the original system.' };
+  var IMAGE_NOTE = { 'teampilot': 'The live demo uses a fictional team. Its copilot follows simple rules; the Gemini version runs locally.', 'signspeak': 'The live app opens on a login screen. Watch the demo to see inside.', 'dapurkita': 'Still being built. In the live demo, tap “Cuba dengan data contoh” to load the sample pantry shown here.', 'coop-pos': 'The picture and live demo are my 2026 rebuild in Next.js, with sample data. The text describes the original system.' };
   var skillName = {};
   (C && C.SKILLS || []).forEach(function (s) { skillName[s.id] = s.name; });
   (P && P.EXTRA_TECHS || []).forEach(function (s) { skillName[s.id] = s.name; });

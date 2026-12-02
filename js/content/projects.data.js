@@ -389,8 +389,8 @@
         'A human review step is a design feature, not a limitation, when the output affects other people’s workload',
         'Writing the specification and acceptance criteria first made it obvious when the project was actually done'
       ],
-      links: { repo: 'https://github.com/nazKnow-IT/TeamPilot', demo: '' },
-      verify: 'The README mentions a competition demonstration. Add the competition name and result here if you want it shown. There is no hosted demo yet.'
+      links: { repo: 'https://github.com/nazKnow-IT/TeamPilot', demo: 'https://www.mirzanaz.my/apps/teampilot/' },
+      verify: 'The README mentions a competition demonstration. Add the competition name and result here if you want it shown. The live demo runs the real planner in the browser with a rule-based coordinator; the Gemini agent runs locally because it needs a private key.'
     },
 
     {
