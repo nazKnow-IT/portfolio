@@ -55,7 +55,7 @@
       solo: false,
       categories: ['academic', 'mobile', 'ai', 'data'],
       featured: true,
-      cover: 'assets/covers/signspeak.svg',
+      cover: 'assets/projects/signspeak-cover.jpg',
       tech: ['flutter', 'python', 'fastapi', 'rest-api', 'opencv', 'mediapipe', 'tensorflow', 'cnn', 'lstm', 'yolo', 'firebase', 'camera-capture', 'tts', 'mobile-ux', 'model-eval', 'dataset-pipeline'],
       summary: 'A Flutter application that reads Malaysian Sign Language from the camera and '
         + 'translates both ways, backed by a Python FastAPI service running MediaPipe '
@@ -118,8 +118,10 @@
       video: { src: 'assets/projects/signspeak-highlight.mp4', poster: 'assets/projects/signspeak-poster.jpg', caption: 'SignSpeak highlight, 1 min 42 s, narrated in Bahasa Melayu' },
       gallery: [
         { src: 'assets/projects/signspeak-1.jpg', alt: 'SignSpeak DHH home screen with an SOS button, quick display cards and the text-to-sign and two-way voice tools', caption: 'DHH home screen (demo account)', kind: 'screenshot' },
-        { src: 'assets/diagrams/signspeak-flow.svg', alt: 'SignSpeak recognition pipeline from camera capture to translated output', caption: 'Recognition pipeline — authored from the implemented code, not a marketing diagram', kind: 'diagram' },
-        { src: 'assets/covers/signspeak.svg', alt: 'Abstract cover for SignSpeak showing a hand skeleton over a phone frame', caption: 'Project cover — concept illustration, not an app screenshot', kind: 'concept' }
+        { src: 'assets/projects/signspeak-learner.jpg', alt: 'SignSpeak learner home screen with the BIM vocabulary module and the sign of the day', caption: 'Learner home screen (demo account)', kind: 'screenshot' },
+        { src: 'assets/projects/signspeak-3d.jpg', alt: 'SignSpeak text-to-sign screen showing the sign for minum as a 3D animation', caption: 'Text to sign with a 3D animated sign', kind: 'screenshot' },
+        { src: 'assets/projects/signspeak-phrases.jpg', alt: 'SignSpeak quick phrase board with emergency and everyday phrases', caption: 'Quick phrase board (demo account)', kind: 'screenshot' },
+        { src: 'assets/diagrams/signspeak-flow.svg', alt: 'SignSpeak recognition pipeline from camera capture to translated output', caption: 'Recognition pipeline — authored from the implemented code, not a marketing diagram', kind: 'diagram' }
       ],
       challenges: [
         {
@@ -157,7 +159,7 @@
         'A prototype that averages frame probabilities is useful, but it is not sequence learning, and pretending otherwise would have wasted the next two iterations',
         'Designing the API contract first let the client and the model evolve independently'
       ],
-      links: { repo: '', demo: '' },
+      links: { repo: '', demo: 'https://signspeak-pied-ten.vercel.app' },
       verify: 'Supervisor and teammates are not credited on the site. The CV names your project '
         + 'supervisor in its References block — add her to the credits only with her permission. '
         + 'The Gold Medal belongs to the POS project, not this one.'
