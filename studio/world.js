@@ -335,14 +335,46 @@
     });
     person(skillsRoom, -1.6, -1.6, Math.PI * .9); desk(skillsRoom, 1.8, -1, 2, 1, '#FFFFFF'); plant(skillsRoom, 3.6, 3);
 
-    // design room: empty easels
-    var design = room('design', 'Design');
-    [-2.6, 0, 2.6].forEach(function (x) {
-      rbox(.06, 2.1, .06, COL.woodDark, x - .55, 1.05, -3.1, design, .02).rotation.x = -.08;
-      rbox(.06, 2.1, .06, COL.woodDark, x + .55, 1.05, -3.1, design, .02).rotation.x = -.08;
-      var cv = board(['Soon'], 1.5, 1.1, { bg: '#FFFFFF', fg: '#CFC6BA', sizes: [64], radius: .02 }); cv.position.set(x, 1.45, -2.98); cv.rotation.x = -.08; design.add(cv);
+    // portfolio room: real design work, from the same list as portfolio.html.
+    // Logos and banners hang on the back wall either side of the doorway, one
+    // piece of every other kind stands on an easel. works[] is what can be tapped.
+    var design = room('design', 'Portfolio'), works = [];
+    var onWall = [], onEasel = [], secs = (window.DESIGN && window.DESIGN.sections) || [];
+    secs.forEach(function (s) {
+      s.groups.forEach(function (g) {
+        if (g.title) onWall.push({ it: g.items[0], name: g.title, kind: s.title });
+      });
+      if (/banner/i.test(s.title)) s.groups[0].items.forEach(function (it) { onWall.push({ it: it, name: it.title, kind: s.title }); });
+      else if (/poster|editorial|apparel/i.test(s.title) && !/academic/i.test(s.title)) onEasel.push({ it: s.groups[0].items[0], name: s.groups[0].items[0].title, kind: s.title });
     });
-    plant(design, 3.7, 3.3);
+    function hang(w, x, y, z, maxW, maxH, tilt) {
+      var k = Math.min(maxW / w.it.w, maxH / w.it.h), pw = w.it.w * k, ph = w.it.h * k;
+      var f = rbox(pw + .14, ph + .14, .06, COL.ink, x, y, z, design, .03);
+      var m = new THREE.MeshBasicMaterial({ color: '#EDE7DF', toneMapped: false });
+      var p = new THREE.Mesh(new THREE.PlaneGeometry(pw, ph), m);
+      p.position.set(0, 0, .034); f.add(p); if (tilt) f.rotation.x = tilt;
+      p.userData.work = works.length; w.mesh = p; works.push(w);
+    }
+    // four spots each side of the doorway
+    onWall.slice(0, 8).forEach(function (w, i) {
+      var x = [-2.05, 2.05, -3.65, 3.65][i % 4], y = i < 4 ? 1.95 : .78;
+      hang(w, x, y, -4.3, 1.42, .96);
+    });
+    onEasel.slice(0, 3).forEach(function (w, i) {
+      var x = (i - 1) * 2.7;
+      rbox(.07, 1.8, .07, COL.woodDark, x - .55, .9, -.1, design, .02).rotation.x = -.08;
+      rbox(.07, 1.8, .07, COL.woodDark, x + .55, .9, -.1, design, .02).rotation.x = -.08;
+      hang(w, x, 1.1, 0, 1.9, 1.3, -.08);
+    });
+    // pictures load once, when the visitor comes near this room
+    function loadWorks() {
+      works.forEach(function (w) {
+        if (w.asked) return; w.asked = true;
+        loader.load('../' + w.it.thumb, function (t) { t.encoding = THREE.sRGBEncoding; t.anisotropy = 8; w.mesh.material.map = t; w.mesh.material.color.set('#FFFFFF'); w.mesh.material.needsUpdate = true; });
+      });
+    }
+    person(design, 3.9, 1.3, Math.PI * 1.2); person(design, -.2, -3.2, Math.PI * .8);
+    plant(design, -3.8, 3.3);
 
     // contact: a reception counter with an orange top, like a front desk
     var contact = room('contact', 'Contact');
@@ -376,6 +408,6 @@
     }
 
     return { renderer: renderer, scene: scene, cam: cam, R: R, center: center, SCREENS: SCREENS, shell: shell, shellMats: shellMats,
-      walls: walls, roomGroups: roomGroups, focusRing: focusRing, animate: animate };
+      walls: walls, roomGroups: roomGroups, focusRing: focusRing, animate: animate, works: works, loadWorks: loadWorks };
   };
 })();

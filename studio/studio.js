@@ -66,6 +66,9 @@
       }).join('') + '</div><p class="skillnote" id="skillNote" aria-live="polite"></p>' },
     { key: 'design', nav: 'Portfolio', html:
       '<p class="room-name">Design room</p><h2>Portfolio</h2><p>Brand identities, posters, shop banners, a magazine and apparel I have designed.</p>' +
+      '<div class="thumbs" role="group" aria-label="Pieces in this room">' + W.works.map(function (w, i) {
+        return '<button type="button" data-work="' + i + '" aria-label="Open ' + esc(w.name) + '"><img src="../' + esc(w.it.thumb) + '" alt="" loading="lazy"></button>';
+      }).join('') + '</div>' +
       '<div class="row"><a class="btn" href="../portfolio.html">Open my portfolio</a></div>' },
     { key: 'contact', nav: 'Contact', html:
       '<p class="room-name">Front door</p><h2>Let’s talk.</h2><p>Open to internships in software and AI. I usually reply within a day.</p>' +
@@ -98,6 +101,37 @@
   $('#openApp').addEventListener('click', function () { appFrame.src = '../apps/mydompet/'; modal.hidden = false; $('#closeApp').focus(); });
   $('#closeApp').addEventListener('click', function () { modal.hidden = true; appFrame.src = 'about:blank'; });
   addEventListener('keydown', function (e) { if (e.key === 'Escape' && !modal.hidden) $('#closeApp').click(); });
+  // portfolio pieces: tap one in the room, or its small picture in the panel
+  var workModal = $('#workModal'), workFrom = null;
+  function openWork(i) {
+    var w = W.works[i]; if (!w) return;
+    workFrom = document.activeElement;
+    $('#workImg').src = '../' + w.it.src; $('#workImg').alt = w.name;
+    $('#workCap').textContent = w.name + ' · ' + w.kind;
+    workModal.hidden = false; $('#closeWork').focus();
+  }
+  function closeWork() { workModal.hidden = true; $('#workImg').removeAttribute('src'); if (workFrom) workFrom.focus(); }
+  $('#closeWork').addEventListener('click', closeWork);
+  workModal.addEventListener('click', function (e) { if (e.target === workModal) closeWork(); });
+  addEventListener('keydown', function (e) {
+    if (workModal.hidden) return;
+    if (e.key === 'Escape') closeWork();
+    else if (e.key === 'Tab') { e.preventDefault(); $('#closeWork').focus(); }
+  });
+  var ray = new THREE.Raycaster(), ptr = new THREE.Vector2();
+  function workAt(e) {
+    if (!STOPS[active] || STOPS[active].key !== 'design' || e.target.closest('.panel,.top,.guide,.modal,a,button')) return null;
+    ptr.set(e.clientX / innerWidth * 2 - 1, 1 - e.clientY / innerHeight * 2);
+    ray.setFromCamera(ptr, cam);
+    var hit = ray.intersectObjects(W.works.map(function (w) { return w.mesh; }))[0];
+    return hit ? hit.object.userData.work : null;
+  }
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-work]');
+    var i = b ? +b.getAttribute('data-work') : workAt(e);
+    if (i != null) openWork(i);
+  });
+  document.addEventListener('mousemove', function (e) { document.body.style.cursor = workAt(e) != null ? 'zoom-in' : ''; });
   // contact form: same FormSubmit endpoint as the current site
   var CF = SITE.contactForm || {};
   $('#contactForm').addEventListener('submit', function (e) {
@@ -123,6 +157,11 @@
     else if (s.focus != null) {
       var sx = c.x + SCREENS[s.focus].x, sz = c.z - 4.28;
       pos = new THREE.Vector3(sx + 2.6, 4.4, sz + 10); look = new THREE.Vector3(sx, 1.8, sz);
+    } else if (s.key === 'design' && narrow()) {
+      // phones: straight on and further back, so the whole wall of work fits
+      pos = new THREE.Vector3(c.x + .8, 9.4, c.z + 13.5); look = new THREE.Vector3(c.x, 1.2, c.z - 2);
+    } else if (s.key === 'design') {
+      pos = new THREE.Vector3(c.x + 2.6, 8.4, c.z + 12.6); look = new THREE.Vector3(c.x + .3, 1.2, c.z - 2);
     } else { pos = new THREE.Vector3(c.x + 5, 7.6, c.z + 9.5); look = new THREE.Vector3(c.x, 1.2, c.z - 2.4); }
     // leave room for the panel: on wide screens push the subject right, on phones push it up
     var right = new THREE.Vector3().subVectors(look, pos).cross(new THREE.Vector3(0, 1, 0)).normalize();
@@ -153,6 +192,7 @@
 
   var cur = { pos: new THREE.Vector3(31, 25, 41), look: new THREE.Vector3() }, tgtPos = new THREE.Vector3(), tgtLook = new THREE.Vector3();
   var active = -1;
+  var designStop = STOPS.map(function (s) { return s.key; }).indexOf('design');
   function resize() {
     renderer.setSize(innerWidth, innerHeight, false);
     cam.aspect = innerWidth / innerHeight; cam.fov = narrow() ? 50 : 34; cam.updateProjectionMatrix();
@@ -178,6 +218,7 @@
     shell.visible = open < .99;
 
     // walls between the camera and the room fade out, like a dollhouse
+    if (f > designStop - 1.6) W.loadWorks();
     var stopNow = STOPS[Math.round(f)], fc = shots[Math.round(f)].c;
     walls.forEach(function (w) {
       var inFront = stopNow.key !== 'outside' && (w.axis === 'z' ? w.at > fc.z + .5 && w.at < fc.z + R : w.at > fc.x + .5 && w.at < fc.x + R);

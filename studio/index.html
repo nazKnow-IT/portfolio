@@ -37,6 +37,14 @@
 </div>
 
 <!-- Mini Mirza: the same robot guide as the classic page, leading back to it -->
+<div class="modal" id="workModal" role="dialog" aria-modal="true" aria-labelledby="workCap" hidden>
+  <figure class="work-big">
+    <button class="close" id="closeWork">Close</button>
+    <img id="workImg" alt="">
+    <figcaption id="workCap"></figcaption>
+  </figure>
+</div>
+
 <aside class="guide" id="guide" aria-label="Guide back to the classic version" data-key="mini-mirza-studio-seen">
   <div class="guide-bubble" id="guideBubble" role="dialog" aria-labelledby="guideTitle" hidden>
     <p class="guide-title" id="guideTitle">Hi, I'm Mini Mirza 👋</p>
@@ -74,6 +82,7 @@
 <script src="../js/content/site.config.js"></script>
 <script src="../js/content/skills.data.js"></script>
 <script src="../js/content/projects.data.js"></script>
+<script src="../js/content/design.data.js"></script>
 <script src="../js/libs/three.min.js"></script>
 <script src="world.js"></script>
 <script src="studio.js"></script>
