@@ -573,41 +573,17 @@ window.DESIGN = {
   {
    "title": "Business cards",
    "slug": "business-cards",
-   "about": "Business and loyalty cards for local shops and services. Contact details are hidden.",
+   "about": "Business and loyalty cards for local shops and services. Contact details are removed.",
    "groups": [
     {
      "title": "",
      "about": "",
      "items": [
       {
-       "title": "Teratak Dusun Tok Anjang",
+       "title": "DJ Suara Selatan",
        "caption": "",
-       "src": "assets/design/business-cards/teratak-dusun-tok-anjang.webp",
-       "thumb": "assets/design/business-cards/teratak-dusun-tok-anjang-t.webp",
-       "w": 2000,
-       "h": 1500
-      },
-      {
-       "title": "Wan Firas Burger",
-       "caption": "",
-       "src": "assets/design/business-cards/wan-firas-burger.webp",
-       "thumb": "assets/design/business-cards/wan-firas-burger-t.webp",
-       "w": 2000,
-       "h": 1500
-      },
-      {
-       "title": "Durian Sang Trading",
-       "caption": "",
-       "src": "assets/design/business-cards/durian-sang-trading.webp",
-       "thumb": "assets/design/business-cards/durian-sang-trading-t.webp",
-       "w": 2000,
-       "h": 1500
-      },
-      {
-       "title": "Wafiy Barbershop",
-       "caption": "",
-       "src": "assets/design/business-cards/wafiy-barbershop.webp",
-       "thumb": "assets/design/business-cards/wafiy-barbershop-t.webp",
+       "src": "assets/design/business-cards/dj-suara-selatan.webp",
+       "thumb": "assets/design/business-cards/dj-suara-selatan-t.webp",
        "w": 2000,
        "h": 1500
       },
@@ -620,26 +596,18 @@ window.DESIGN = {
        "h": 1500
       },
       {
-       "title": "NJ Bridal House",
+       "title": "Durian Sang Trading",
        "caption": "",
-       "src": "assets/design/business-cards/nj-bridal-house.webp",
-       "thumb": "assets/design/business-cards/nj-bridal-house-t.webp",
+       "src": "assets/design/business-cards/durian-sang-trading.webp",
+       "thumb": "assets/design/business-cards/durian-sang-trading-t.webp",
        "w": 2000,
        "h": 1500
       },
       {
-       "title": "DJ Suara Selatan",
+       "title": "Wan Firas Burger",
        "caption": "",
-       "src": "assets/design/business-cards/dj-suara-selatan.webp",
-       "thumb": "assets/design/business-cards/dj-suara-selatan-t.webp",
-       "w": 2000,
-       "h": 1500
-      },
-      {
-       "title": "Nuha Satay",
-       "caption": "",
-       "src": "assets/design/business-cards/nuha-satay.webp",
-       "thumb": "assets/design/business-cards/nuha-satay-t.webp",
+       "src": "assets/design/business-cards/wan-firas-burger.webp",
+       "thumb": "assets/design/business-cards/wan-firas-burger-t.webp",
        "w": 2000,
        "h": 1500
       },
@@ -648,62 +616,6 @@ window.DESIGN = {
        "caption": "",
        "src": "assets/design/business-cards/mutiara-catering.webp",
        "thumb": "assets/design/business-cards/mutiara-catering-t.webp",
-       "w": 2000,
-       "h": 1500
-      },
-      {
-       "title": "Kejora Universe",
-       "caption": "",
-       "src": "assets/design/business-cards/kejora-universe.webp",
-       "thumb": "assets/design/business-cards/kejora-universe-t.webp",
-       "w": 2000,
-       "h": 1500
-      },
-      {
-       "title": "ADS Servis Power",
-       "caption": "",
-       "src": "assets/design/business-cards/ads-servis-power.webp",
-       "thumb": "assets/design/business-cards/ads-servis-power-t.webp",
-       "w": 2000,
-       "h": 1500
-      },
-      {
-       "title": "Iwan Jati",
-       "caption": "",
-       "src": "assets/design/business-cards/iwan-jati.webp",
-       "thumb": "assets/design/business-cards/iwan-jati-t.webp",
-       "w": 2000,
-       "h": 1500
-      },
-      {
-       "title": "Deen Couture Bridal",
-       "caption": "",
-       "src": "assets/design/business-cards/deen-couture-bridal.webp",
-       "thumb": "assets/design/business-cards/deen-couture-bridal-t.webp",
-       "w": 2000,
-       "h": 1500
-      },
-      {
-       "title": "Suzana Foodis",
-       "caption": "",
-       "src": "assets/design/business-cards/suzana-foodis.webp",
-       "thumb": "assets/design/business-cards/suzana-foodis-t.webp",
-       "w": 2000,
-       "h": 1500
-      },
-      {
-       "title": "Halijah",
-       "caption": "",
-       "src": "assets/design/business-cards/halijah.webp",
-       "thumb": "assets/design/business-cards/halijah-t.webp",
-       "w": 2000,
-       "h": 1500
-      },
-      {
-       "title": "Zulmalek Properties",
-       "caption": "",
-       "src": "assets/design/business-cards/zulmalek-properties.webp",
-       "thumb": "assets/design/business-cards/zulmalek-properties-t.webp",
        "w": 2000,
        "h": 1500
       }
